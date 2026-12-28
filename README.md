@@ -1,4 +1,4 @@
-# Casino Game — новый дизайн
+# Kaszinóoldal — новый дизайн
 
 Статичный прототип нового дизайна. Просмотр: https://avin-web77.github.io/madisonmonor.com/
 
