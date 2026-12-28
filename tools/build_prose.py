@@ -54,7 +54,8 @@ STRONG = re.compile(r"^\s*<(strong|b)>(?P<t>.*?)</\1>\s*(?P<r>.*)$", re.S)
 def feat_li(inner):
     m = STRONG.match(inner)
     if m and text(m.group("r")):
-        return f'<li><b>{m.group("t").strip()}</b><span>{m.group("r").strip()}</span></li>'
+        rest = re.sub(r"^[—–:-]\s*", "", m.group("r").strip())
+        return f'<li><b>{m.group("t").strip()}</b><span>{rest}</span></li>'
     m = DASH.match(inner.strip())
     if m:
         t = m.group("t").strip()

@@ -255,7 +255,15 @@ author = f'''
   </div>
 </section>'''
 
-main = head + pc + info + pay + bon + shots_html
+# Текст статьи (от копирайтера): content/reviews/<slug>.html — оформляется как в категориях
+text_html = ""
+TXT = os.path.join(ROOT, "content", "reviews", slug + ".html")
+if os.path.exists(TXT):
+    import build_prose, build_header
+    body = build_prose.transform(open(TXT, encoding="utf-8").read(), build_header.casino_logos(), UP)
+    text_html = f'<div class="ct-prose r2-prose" id="ertekeles">{body}</div>'
+
+main = head + pc + info + pay + bon + text_html + shots_html
 
 # ── Сборка страницы ──
 t = open(TPL, encoding="utf-8").read()
