@@ -134,3 +134,7 @@
 
 /* Ручная разметка карточек: <li><strong>Заголовок</strong> текст</li> */
 .ct-feats > li > strong:first-child { display: block; color: var(--ed-ink); font-size: 15.5px; margin-bottom: 4px; }
+
+/* Скругления — как у остальных карточек сайта */
+.ct-sec { border-radius: 14px !important; }
+.ct-prose p.ct-tip, .ct-prose p.ct-warn, .ct-notes > li, .ct-feats > li, .ct-table { border-radius: 12px !important; }
