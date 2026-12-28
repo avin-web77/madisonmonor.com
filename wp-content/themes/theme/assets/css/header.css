@@ -1,0 +1,235 @@
+/* ═══════════════════════════════════════════════════════════════
+   Шапка: строка доверия сверху, логотип, меню со стрелками,
+   кнопка «Top kaszinók», светлые выпадающие панели,
+   подменю казино в 2 колонки с мини-логотипами,
+   компактный режим при прокрутке (класс .is-scrolled ставит скрипт).
+   Разметку добавляет tools/build_header.py.
+   ═══════════════════════════════════════════════════════════════ */
+header {
+   flex-direction: column;
+   align-items: stretch;
+   padding: 0 !important;
+   background: var(--ed-ink);
+   border-bottom: 0 !important;
+   box-shadow: 0 1px 0 rgba(255, 255, 255, .06);
+}
+header.is-scrolled { box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+
+/* Строка доверия */
+.hd-top {
+   background: #0B0B0B;
+   color: #A9A49A;
+   max-height: 34px;
+   overflow: hidden;
+   transition: max-height .2s ease;
+}
+.hd-top__in {
+   max-width: 1340px;
+   margin: 0 auto;
+   padding: 0 40px;
+   box-sizing: border-box;
+   height: 34px;
+   display: flex;
+   align-items: center;
+   gap: 28px;
+   font-family: var(--ed-mono);
+   font-weight: var(--ed-label-w, 700);
+   font-stretch: var(--ed-label-s, 100%);
+   font-size: 11.5px;
+   letter-spacing: .07em;
+   text-transform: uppercase;
+}
+.hd-top__item { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.hd-top__item--right { margin-left: auto; }
+.hd-top__item b { color: var(--ed-accent-on-dark); }
+.hd-top__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ed-accent-on-dark); }
+header.is-scrolled .hd-top { max-height: 0; }
+
+/* Основная полоса */
+.header_container {
+   max-width: 1340px !important;
+   padding: 0 40px;
+   box-sizing: border-box;
+   height: 76px;
+   gap: 24px;
+   transition: height .2s ease;
+}
+header.is-scrolled .header_container { height: 62px; }
+header .logo { display: flex; align-items: center; flex: none; }
+.logo_img { height: 46px !important; transition: height .2s ease; }
+header.is-scrolled .logo_img { height: 38px !important; }
+header nav { flex: 1; justify-content: center; }
+header nav > ul { gap: 2px !important; }
+
+header nav > ul > li > a {
+   display: inline-flex;
+   align-items: center;
+   gap: 7px;
+   padding: 10px 12px !important;
+   border-radius: 3px !important;
+   color: #F1EEE8 !important;
+   font-size: 13px !important;
+   font-weight: var(--ed-label-w, 700);
+   letter-spacing: .05em;
+   white-space: nowrap;
+}
+header nav > ul > li.menu-item-has-children > a::after {
+   content: "";
+   width: 5px;
+   height: 5px;
+   border-right: 1.8px solid currentColor;
+   border-bottom: 1.8px solid currentColor;
+   transform: translateY(-2px) rotate(45deg);
+   opacity: .55;
+   transition: transform .2s ease;
+}
+header nav > ul > li:hover > a { background: rgba(255, 255, 255, .08) !important; color: #fff !important; }
+header nav > ul > li.menu-item-has-children:hover > a::after { transform: translateY(1px) rotate(225deg); opacity: 1; }
+header nav > ul > li.current-menu-item > a,
+header nav > ul > li.current-menu-ancestor > a,
+header nav > ul > li.current-menu-parent > a { color: var(--ed-accent-on-dark) !important; }
+
+/* Выпадающие панели — тёмные, как продолжение шапки */
+header .sub-menu {
+   left: -6px !important;
+   right: auto !important;
+   top: 100%;
+   min-width: 280px;
+   padding: 10px !important;
+   background: var(--ed-ink) !important;
+   border: 0;
+   border-top: 0;
+   border-radius: 0 0 4px 4px;
+   box-shadow: 0 24px 48px rgba(0, 0, 0, .35);
+   transform: translateY(6px) !important;
+}
+header .sub-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+header .menu-item-has-children:hover > .sub-menu { transform: translateY(0) !important; }
+header .sub-menu li { margin: 0 !important; padding: 0 !important; letter-spacing: 0; }
+header .sub-menu a {
+   position: relative;
+   display: flex !important;
+   align-items: center;
+   gap: 12px;
+   padding: 10px 34px 10px 12px !important;
+   border-radius: 3px !important;
+   color: #D9D5CD !important;
+   background: transparent !important;
+   font-family: var(--ed-body) !important;
+   font-stretch: 100% !important;
+   font-size: 14.5px !important;
+   font-weight: 500 !important;
+   letter-spacing: 0 !important;
+   text-transform: none !important;
+   white-space: nowrap;
+   border-bottom: 0 !important;
+   transition: background .12s ease, color .12s ease;
+}
+header .sub-menu a::after {
+   content: "→";
+   position: absolute;
+   right: 12px;
+   opacity: 0;
+   transform: translateX(-4px);
+   transition: opacity .12s ease, transform .12s ease;
+}
+header .sub-menu a:hover { background: rgba(255, 255, 255, .07) !important; color: #fff !important; }
+header .sub-menu a:hover::after { opacity: 1; transform: none; color: var(--ed-accent-on-dark); }
+header .sub-menu .current-menu-item > a { color: var(--ed-accent-on-dark) !important; font-weight: 700 !important; }
+
+/* Подменю казино: 2 колонки с логотипами, открывается к правому краю */
+header nav > ul > li:last-child > .sub-menu { left: auto !important; right: -6px !important; }
+header .sub-menu:has(.hd-casino) { display: grid !important; grid-template-columns: 1fr 1fr; gap: 2px 6px; width: 540px; }
+.hd-casino__logo {
+   width: 52px;
+   height: 26px;
+   flex: none;
+   border-radius: 3px;
+   overflow: hidden;
+   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.hd-casino__logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Кнопка справа */
+.hd-actions { display: flex; align-items: center; gap: 10px; flex: none; }
+.hd-cta {
+   display: inline-flex;
+   align-items: center;
+   gap: 8px;
+   padding: 12px 18px;
+   border-radius: 3px;
+   background: var(--ed-accent);
+   color: var(--ed-on-accent) !important;
+   font-family: var(--ed-mono);
+   font-weight: var(--ed-label-w, 700);
+   font-stretch: var(--ed-label-s, 100%);
+   font-size: 13px;
+   letter-spacing: .06em;
+   text-transform: uppercase;
+   text-decoration: none;
+   white-space: nowrap;
+   transition: background .15s ease, color .15s ease;
+}
+.hd-cta:hover { background: #F1EEE8; color: var(--ed-ink) !important; }
+.hd-cta span { transition: transform .15s ease; }
+.hd-cta:hover span { transform: translateX(3px); }
+
+/* Ширины ноутбуков / планшетов: меню ужимается, затем бургер */
+header nav { min-width: 0; }
+.hd-cta { height: 44px; padding: 0 18px; line-height: 1; box-sizing: border-box; }
+@media (max-width: 1480px) {
+   .header_container { gap: 16px; padding: 0 28px; }
+   header nav > ul > li > a { padding: 10px 9px !important; font-size: 12px !important; letter-spacing: .04em; }
+   .hd-cta { padding: 0 14px; font-size: 12px; }
+}
+@media (max-width: 1320px) {
+   .hd-cta { display: none; }
+}
+@media (max-width: 1100px) {
+   header nav { display: none !important; }
+   .hamburger { display: flex !important; }
+   .hd-cta { display: inline-flex; }
+   .header_container { justify-content: space-between; }
+}
+@media (max-width: 768px) {
+   .hd-top__in, .header_container { padding: 0 16px; }
+   .hd-top__in { gap: 14px; font-size: 10.5px; }
+   .hd-top__item:nth-child(2) { display: none; }
+   .header_container { height: 62px; }
+   header.is-scrolled .header_container { height: 56px; }
+   .logo_img { height: 38px !important; }
+   .hd-cta { display: inline-flex; padding: 9px 12px; font-size: 11.5px; }
+   .hamburger { width: 40px; height: 40px; }
+}
+
+/* без разделительных линий в выпадающих панелях */
+header .sub-menu .menu-item, header .sub-menu li { border: 0 !important; }
+/* логотип Casino Game (файл 1048×208, прозрачный) */
+.logo_img { height: 38px !important; width: auto !important; max-width: none; transition: height .2s ease; }
+header.is-scrolled .logo_img { height: 32px !important; }
+@media (max-width: 768px) { .logo_img { height: 30px !important; } }
+.mob-menu .logo_img { height: 30px !important; }
+
+/* подвал: логотип + копирайт */
+.footer-bottom {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 24px;
+   flex-wrap: wrap;
+   max-width: 1000px;
+   margin: 0 auto;
+   padding: 6px 0 4px;
+}
+.footer-logo { display: inline-flex; }
+.footer-logo img { height: 34px; width: auto; display: block; }
+.footer-bottom .footer-copy { margin: 0 !important; text-align: right; }
+@media (max-width: 768px) {
+   .footer-bottom { flex-direction: column; align-items: flex-start; padding: 0 16px; }
+   .footer-bottom .footer-copy { text-align: left; }
+}
+
+/* пункты меню на всю высоту шапки — панель выходит ровно из её нижнего края */
+header nav { align-self: stretch; }
+header nav > ul { height: 100%; align-items: stretch !important; }
+header nav > ul > li { display: flex; align-items: center; }

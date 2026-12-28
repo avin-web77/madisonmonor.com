@@ -1,0 +1,171 @@
+/* ═══════════════════════════════════════════════════════════════
+   Страница автора (/szerzo/). Разметку создаёт tools/build_author.py.
+   Цвета и шрифты берутся из темы (переменные --rv-* / --ed-*).
+   ═══════════════════════════════════════════════════════════════ */
+.au-page { display: flex; flex-direction: column; gap: 16px; margin: 10px 0 60px; }
+.au-page .rv-card { padding: 36px 40px; }
+.au-page .rv-h2 { margin: 0 0 22px; }
+
+.au-kicker {
+   display: block;
+   font-size: 12px;
+   font-weight: 600;
+   letter-spacing: .05em;
+   text-transform: uppercase;
+   color: var(--rv-green-d);
+}
+
+/* ── Шапка автора ── */
+.au-hero { padding: 0 !important; overflow: hidden; }
+.au-hero__top {
+   display: grid;
+   grid-template-columns: 168px minmax(0, 1fr);
+   gap: 36px;
+   align-items: center;
+   padding: 40px;
+}
+.au-hero__ava { width: 168px; height: 168px; border-radius: 50% !important; object-fit: cover; }
+.au-hero__ava--empty {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   background: var(--ed-ink, #161616);
+   color: var(--ed-card, #fff);
+   font-size: 50px;
+   font-weight: 700;
+}
+.au-hero h1 { margin: 6px 0 4px; font-size: 44px; line-height: 1.08; font-weight: 700; letter-spacing: -.015em; color: var(--rv-ink); }
+.au-role { font-size: 17px; font-weight: 600; color: var(--rv-muted); }
+.au-bio { margin: 14px 0 0; max-width: 680px; font-size: 16.5px; line-height: 1.6; color: var(--rv-text); }
+.au-meta { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 18px; }
+.au-meta span { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; color: var(--rv-ink); }
+.au-meta svg { width: 18px; height: 18px; color: var(--rv-green-d); flex: none; }
+.au-socials { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.au-social { padding: 8px 14px; border: 1px solid var(--rv-ink); color: var(--rv-ink); font-size: 14px; font-weight: 600; text-decoration: none; }
+.au-social:hover { background: var(--rv-ink); color: var(--rv-card); }
+
+/* полоса крупных цифр */
+.au-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--ed-ink, #161616); }
+.au-stats div { padding: 24px 40px; }
+.au-stats div + div { box-shadow: inset 1px 0 0 rgba(255, 255, 255, .1); }
+.au-stats b { display: block; font-size: 40px; line-height: 1; font-weight: 700; letter-spacing: -.02em; color: #fff; }
+.au-stats span { display: block; margin-top: 8px; font-size: 13.5px; font-weight: 600; color: #A9A49A; }
+
+/* ── Обо мне + чек-лист ── */
+.au-about { display: grid !important; grid-template-columns: minmax(0, 1fr) 340px; gap: 44px; align-items: start; }
+.au-prose p { margin: 0 0 16px; font-size: 16.5px; line-height: 1.75; color: var(--rv-text); }
+.au-prose p:last-child { margin-bottom: 0; }
+.au-check { padding: 26px 26px 22px; background: var(--ed-ink, #161616); color: #EDEAE3; }
+.au-check__title { display: block; margin-bottom: 14px; font-size: 17px; font-weight: 700; color: #fff; }
+.au-check ul { margin: 0; padding: 0; list-style: none; }
+.au-check li { display: flex; align-items: center; gap: 10px; margin: 0 !important; padding: 7px 0; font-size: 15px; font-weight: 500; }
+.au-check li::before { display: none !important; }
+.au-check svg { width: 18px; height: 18px; flex: none; color: var(--ed-accent-on-dark, #6FD6D8); }
+
+/* ── Специализации ── */
+.au-xs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.au-x { padding: 20px; background: var(--rv-soft); }
+.au-x svg { width: 26px; height: 26px; color: var(--rv-green-d); }
+.au-x b { display: block; margin: 12px 0 6px; font-size: 16px; line-height: 1.3; color: var(--rv-ink); }
+.au-x p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--rv-text); }
+
+/* ── Как тестирую ── */
+.au-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.au-step { padding: 20px; border: 1px solid var(--rv-line); background: var(--rv-card); }
+.au-step__n {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   width: 30px;
+   height: 30px;
+   border-radius: 50% !important;
+   background: var(--rv-green);
+   color: var(--rv-on-accent);
+   font-size: 14px;
+   font-weight: 700;
+}
+.au-step b { display: block; margin: 12px 0 6px; font-size: 16px; color: var(--rv-ink); }
+.au-step p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--rv-text); }
+
+/* ── Счётчик в заголовке раздела ── */
+.au-count {
+   display: inline-block;
+   margin-left: 8px;
+   padding: 2px 9px;
+   vertical-align: middle;
+   background: var(--rv-soft);
+   color: var(--rv-muted);
+   font-size: 14px;
+   font-weight: 600;
+   line-height: 1.6;
+}
+
+/* ── Обзоры ── */
+.au-rvs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.au-rv {
+   display: grid;
+   grid-template-columns: 96px minmax(0, 1fr) auto;
+   gap: 14px;
+   align-items: center;
+   padding: 12px;
+   border: 1px solid var(--rv-line);
+   background: var(--rv-card);
+   color: var(--rv-ink);
+   text-decoration: none;
+   transition: border-color .15s ease;
+}
+.au-rv:hover { border-color: var(--rv-ink); }
+.au-rv__logo { width: 96px; }
+.au-rv__body { min-width: 0; }
+.au-rv__body b { display: block; font-size: 15px; }
+.au-rv__body small { display: block; margin-top: 2px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; color: var(--rv-muted); }
+.au-rv__score { padding: 6px 9px; background: var(--rv-ink); color: var(--rv-card); font-size: 14px; font-weight: 700; }
+
+/* ── Статьи ── */
+.au-arts { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.au-arts li { margin: 0 !important; }
+.au-arts li::before { display: none !important; }
+.au-arts a {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 12px;
+   height: 100%;
+   box-sizing: border-box;
+   padding: 12px 14px;
+   background: var(--rv-soft);
+   color: var(--rv-ink);
+   font-size: 14.5px;
+   font-weight: 600;
+   line-height: 1.35;
+   text-decoration: none;
+   transition: background .15s ease, color .15s ease;
+}
+.au-arts a i { font-style: normal; color: var(--rv-green-d); transition: transform .15s ease; }
+.au-arts a:hover { background: var(--rv-ink); color: var(--rv-card); }
+.au-arts a:hover i { color: var(--ed-accent-on-dark, #6FD6D8); transform: translateX(3px); }
+
+.au-note { font-size: 14px; line-height: 1.6; color: var(--rv-muted); background: var(--rv-soft) !important; border: 0 !important; }
+.au-note b { color: var(--rv-ink); }
+
+/* ── Адаптив ── */
+@media (max-width: 1100px) {
+   .au-about { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+   .au-xs, .au-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+   .au-rvs, .au-arts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+   .au-stats div { padding: 22px 26px; }
+}
+@media (max-width: 700px) {
+   .au-page .rv-card { padding: 24px 18px; }
+   .au-hero__top { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 26px 18px; }
+   .au-hero__ava { width: 100px; height: 100px; }
+   .au-hero__ava--empty { font-size: 32px; }
+   .au-hero h1 { font-size: 32px; }
+   .au-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+   .au-stats div { padding: 18px; }
+   .au-stats div:nth-child(3) { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1); }
+   .au-stats div:nth-child(4) { box-shadow: inset 1px 0 0 rgba(255, 255, 255, .1), inset 0 1px 0 rgba(255, 255, 255, .1); }
+   .au-stats b { font-size: 30px; }
+   .au-xs, .au-steps, .au-rvs, .au-arts { grid-template-columns: minmax(0, 1fr); }
+}
+.au-check li { color: #EDEAE3 !important; }

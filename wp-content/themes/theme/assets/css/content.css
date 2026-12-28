@@ -1,0 +1,136 @@
+/* Оформление текста статей (категории, главная, любые текстовые страницы).
+   Классы ставятся автоматически при выводе текста (см. tools/build_prose.py)
+   или вручную в HTML-редакторе:
+     .ct-sec     — раздел-карточка (H2 и текст до следующего H2)
+     .ct-steps   — нумерованные шаги (<ol>)
+     .ct-feats   — карточки «заголовок + пояснение» (<ul>, в пункте <strong>Заголовок</strong> текст)
+     .ct-checks  — список с галочками (<ul>), .ct-checks--2 — в 2 колонки
+     .ct-notes   — длинные пункты на плашках (<ul>)
+     .ct-tip     — совет 💡 (<p>)
+     .ct-warn    — предупреждение ⚠️ (<p>)
+     .ct-table   — обёртка таблицы (<div> вокруг <table>)
+   Без JavaScript и картинок. */
+
+/* ═══ Статьи категорий: разделы-карточки и оформленные блоки ═══ */
+.ct-prose { background: transparent !important; box-shadow: none !important; padding: 0 !important; display: grid; gap: 20px; }
+.ct-sec {
+   background: var(--ed-card); border-radius: var(--lt-r); box-shadow: var(--lt-shadow);
+   padding: 30px 34px; scroll-margin-top: 90px;
+}
+.ct-sec > h2:first-child { margin-top: 0 !important; }
+.ct-sec > :last-child { margin-bottom: 0 !important; }
+.ct-prose h2 { margin-top: 0 !important; }
+.ct-prose h3 { margin-top: 30px !important; }
+
+/* Шаги */
+.ct-prose ol.ct-steps { list-style: none; counter-reset: st; padding: 0 !important; margin: 18px 0 22px !important; }
+.ct-steps > li {
+   counter-increment: st; position: relative; padding: 0 0 18px 50px !important; margin: 0 !important;
+   color: var(--ed-text) !important;
+}
+.ct-steps > li::before {
+   content: counter(st); position: absolute; left: 0; top: -2px; width: 32px; height: 32px; border-radius: 50%;
+   background: var(--ed-accent); color: #fff; font-weight: 800; font-size: 14px; display: grid; place-items: center;
+   box-shadow: 0 0 0 4px #E2F4F4;
+}
+.ct-steps > li:not(:last-child)::after {
+   content: ""; position: absolute; left: 15px; top: 34px; bottom: 2px; width: 2px; background: #D3ECEC; border-radius: 2px;
+}
+.ct-steps > li:last-child { padding-bottom: 0 !important; }
+.ct-steps > li strong:first-child { color: var(--ed-ink); }
+
+/* Карточки «заголовок — пояснение» */
+.ct-prose ul.ct-feats {
+   list-style: none; padding: 0 !important; margin: 18px 0 22px !important;
+   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+}
+.ct-feats > li {
+   margin: 0 !important; padding: 16px 18px 16px 50px !important; position: relative;
+   background: var(--ed-inset); border-radius: 12px; color: var(--ed-text) !important;
+}
+.ct-feats > li::before {
+   content: "✓"; position: absolute; left: 16px; top: 16px; width: 22px; height: 22px; border-radius: 50%;
+   background: var(--ed-accent); color: #fff; font-size: 12px; font-weight: 900; display: grid; place-items: center;
+}
+.ct-feats > li > b { display: block; color: var(--ed-ink); font-size: 15.5px; margin-bottom: 4px; }
+.ct-feats > li > span { display: block; font-size: 14.5px; line-height: 1.55; color: var(--ed-text); }
+
+/* Галочки */
+.ct-prose ul.ct-checks { list-style: none; padding: 0 !important; margin: 14px 0 20px !important; }
+.ct-prose ul.ct-checks--2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.ct-checks > li { position: relative; padding: 5px 0 5px 32px !important; margin: 0 !important; color: var(--ed-text) !important; }
+.ct-checks > li::before {
+   content: "✓"; position: absolute; left: 0; top: 7px; width: 20px; height: 20px; border-radius: 50%;
+   background: #DDF3E7; color: var(--lt-green); font-size: 11px; font-weight: 900; display: grid; place-items: center;
+}
+
+/* Длинные пункты — плашки */
+.ct-prose ul.ct-notes { list-style: none; padding: 0 !important; margin: 16px 0 22px !important; display: grid; gap: 10px; }
+.ct-notes > li {
+   margin: 0 !important; padding: 16px 20px !important; background: var(--ed-inset); border-radius: 12px;
+   color: var(--ed-text) !important; line-height: 1.6;
+}
+.ct-notes > li strong:first-child { color: var(--ed-ink); }
+
+/* Совет */
+.ct-prose p.ct-tip {
+   position: relative; padding: 16px 20px 16px 56px; margin: 20px 0 !important;
+   background: #FFF6DE; border-radius: 12px; color: #4A3A12 !important;
+}
+.ct-prose p.ct-tip::before {
+   content: "💡"; position: absolute; left: 18px; top: 14px; font-size: 22px;
+}
+
+/* Таблица */
+.ct-table { margin: 18px 0 22px; border-radius: 12px; overflow: auto; box-shadow: 0 0 0 1px var(--ed-line); }
+.ct-table table { width: 100%; border-collapse: collapse; margin: 0 !important; border: 0 !important; }
+.ct-table th {
+   background: var(--ed-ink) !important; color: #fff !important; text-align: left; font-size: 12px !important;
+   letter-spacing: 0 !important; text-transform: none !important; padding: 13px 14px !important; border: 0 !important;
+}
+.ct-table td { padding: 12px 14px !important; border: 0 !important; border-top: 1px solid var(--ed-line) !important; vertical-align: middle; font-size: 14px; }
+.ct-table tr:nth-child(even) td { background: var(--ed-inset); }
+.ct-table td:first-child { font-weight: 700; white-space: nowrap; }
+.ct-table td:first-child a { color: var(--ed-ink) !important; text-decoration: none !important; display: inline-flex; align-items: center; gap: 10px; }
+.ct-tlogo { display: inline-grid; place-items: center; width: 56px; height: 28px; border-radius: 6px; overflow: hidden; flex: none; vertical-align: middle; margin-right: 10px; }
+.ct-table td:first-child a .ct-tlogo { margin-right: 0; }
+.ct-tlogo img { width: 100%; height: 100%; object-fit: contain; }
+
+/* GYIK — карточки */
+.ct-faq { background: var(--ed-card) !important; padding: 30px 34px !important; }
+.ct-faq .faq-title, .ct-faq h2 { margin: 0 0 16px !important; }
+.ct-faq .faq-item {
+   background: var(--ed-inset) !important; border: 1px solid transparent !important; border-radius: 12px !important;
+   margin: 0 0 10px !important; padding: 0 20px !important; transition: border-color .15s, background .15s;
+}
+.ct-faq .faq-item:last-child { margin-bottom: 0 !important; }
+.ct-faq .faq-item.open, .ct-faq .faq-item:hover { background: #fff !important; border-color: var(--ed-accent) !important; }
+.ct-faq .faq-q { padding: 16px 0 !important; }
+.ct-faq .faq-q-left { font-weight: 700 !important; color: var(--ed-ink) !important; }
+.ct-faq .faq-arrow {
+   width: 28px; height: 28px; border-radius: 50%; background: #E2F4F4; color: var(--ed-accent) !important;
+   display: grid !important; place-items: center; flex: none;
+}
+.ct-faq .faq-a { padding: 0 0 16px !important; color: var(--ed-text) !important; }
+
+@media (max-width: 768px) {
+   .ct-prose { gap: 16px; }
+   .ct-sec, .ct-faq { padding: 22px 18px !important; }
+   .ct-prose ul.ct-feats, .ct-prose ul.ct-checks--2 { grid-template-columns: 1fr; }
+   .ct-steps > li { padding-left: 46px !important; }
+   .ct-table td:first-child { white-space: normal; }
+}
+.ct-prose .rv-pc li { font-weight: 500 !important; color: var(--ed-text) !important; }
+.ct-faq .faq-arrow { line-height: 1 !important; font-size: 13px !important; padding: 0 !important; }
+.ct-prose { grid-template-columns: minmax(0, 1fr); }
+.ct-sec { min-width: 0; }
+
+/* Предупреждение */
+.ct-prose p.ct-warn {
+   position: relative; padding: 16px 20px 16px 56px; margin: 20px 0 !important;
+   background: #FDECEA; border-radius: 12px; color: #5C1E14 !important;
+}
+.ct-prose p.ct-warn::before { content: "⚠️"; position: absolute; left: 18px; top: 14px; font-size: 22px; }
+
+/* Ручная разметка карточек: <li><strong>Заголовок</strong> текст</li> */
+.ct-feats > li > strong:first-child { display: block; color: var(--ed-ink); font-size: 15.5px; margin-bottom: 4px; }

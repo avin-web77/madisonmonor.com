@@ -1,0 +1,8 @@
+/* Акцент «карамельный» для темы Editorial */
+:root {
+   --ed-accent: #C0853A;
+   --ed-on-accent: #161616;
+   --ed-accent-text: #8C5F22;
+   --ed-accent-tint: #F3E5CF;
+   --ed-accent-on-dark: #E0AE6A;
+}

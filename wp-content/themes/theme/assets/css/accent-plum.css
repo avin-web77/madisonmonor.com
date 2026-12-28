@@ -1,0 +1,8 @@
+/* Акцент «сливовый» для темы Editorial */
+:root {
+   --ed-accent: #5B2A6E;
+   --ed-on-accent: #FFFFFF;
+   --ed-accent-text: #5B2A6E;
+   --ed-accent-tint: #EADFEE;
+   --ed-accent-on-dark: #C99BDB;
+}

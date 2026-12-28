@@ -1,0 +1,12 @@
+/* Фон «Почти белый» для темы Editorial */
+:root {
+   --ed-paper: #F4F4F2;
+   --ed-card: #FFFFFF;
+   --ed-inset: #ECECE8;
+   --ed-line: #E0E0DA;
+   --rv-line-strong: #C4C4BC;
+   --rv-soft-2: #E2E2DC;
+   --rv-star-off: #D2D2CA;
+   --rv-row-alt: #F8F8F6;
+   --rv-nav-bg: #FFFFFFF2;
+}

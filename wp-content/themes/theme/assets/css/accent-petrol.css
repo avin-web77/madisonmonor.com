@@ -1,0 +1,8 @@
+/* Акцент «петроль» для темы Editorial */
+:root {
+   --ed-accent: #1D4E5F;
+   --ed-on-accent: #FFFFFF;
+   --ed-accent-text: #1D4E5F;
+   --ed-accent-tint: #DCE7EA;
+   --ed-accent-on-dark: #86C3D6;
+}

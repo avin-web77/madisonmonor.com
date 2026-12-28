@@ -1,0 +1,8 @@
+/* Акцент «кобальт» для темы Editorial */
+:root {
+   --ed-accent: #2B44D6;
+   --ed-on-accent: #FFFFFF;
+   --ed-accent-text: #2238B8;
+   --ed-accent-tint: #E2E5F6;
+   --ed-accent-on-dark: #8C9BFF;
+}

@@ -1,0 +1,15 @@
+/* Шрифты «Oswald + Inter» — подключать после font-poster.css */
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap");
+:root {
+   --ed-display: "Oswald", "Arial Narrow", sans-serif;
+   --ed-display-w: 700;
+   --ed-display-s: 100%;
+   --ed-display-ls: 0;
+   --ed-mono: "Oswald", "Helvetica Neue", Arial, sans-serif;
+   --ed-label-w: 600;
+   --ed-label-s: 100%;
+   --ed-label-ls: .05em;
+   --ed-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+   --ed-hs: 0.95;
+   --ed-lh: 1;
+}

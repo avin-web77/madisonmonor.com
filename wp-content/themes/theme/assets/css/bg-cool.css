@@ -1,0 +1,12 @@
+/* Фон «Холодный серый» для темы Editorial */
+:root {
+   --ed-paper: #E8ECEF;
+   --ed-card: #F8FAFB;
+   --ed-inset: #DEE3E7;
+   --ed-line: #D0D7DC;
+   --rv-line-strong: #B3BCC3;
+   --rv-soft-2: #D7DDE2;
+   --rv-star-off: #C5CDD3;
+   --rv-row-alt: #F0F3F5;
+   --rv-nav-bg: #F8FAFBF2;
+}

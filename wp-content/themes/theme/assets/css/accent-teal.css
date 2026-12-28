@@ -1,0 +1,8 @@
+/* Акцент «бирюзовый» для темы Editorial */
+:root {
+   --ed-accent: #0F8B8D;
+   --ed-on-accent: #FFFFFF;
+   --ed-accent-text: #0B6F71;
+   --ed-accent-tint: #D9EFEF;
+   --ed-accent-on-dark: #6FD6D8;
+}

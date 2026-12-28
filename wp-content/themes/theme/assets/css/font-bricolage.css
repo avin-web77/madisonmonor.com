@@ -1,0 +1,15 @@
+/* Шрифты «Bricolage Grotesque» — подключать после font-poster.css */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap");
+:root {
+   --ed-display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+   --ed-display-w: 800;
+   --ed-display-s: 75%;
+   --ed-display-ls: -.01em;
+   --ed-mono: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+   --ed-label-w: 700;
+   --ed-label-s: 85%;
+   --ed-label-ls: .04em;
+   --ed-body: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+   --ed-hs: 1;
+   --ed-lh: 1.02;
+}

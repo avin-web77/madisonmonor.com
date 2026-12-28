@@ -1,0 +1,14 @@
+/* Активная тема сайта. Порядок: тема → акцент → шрифты (→ фон, если нужен bg-*.css).
+     theme-editorial.css — кремовый / чёрный, один акцент
+     vice.css / vice-neon.css — старые варианты Vice City
+   Чтобы вернуть исходный вид сайта — оставьте файл пустым. */
+@import url("theme-editorial.css");
+@import url("accent-teal.css");
+@import url("font-poster.css");
+@import url("header.css");
+/* Шрифт: Work Sans, обычный регистр (поверх font-poster.css) */
+@import url("font-worksans.css");
+/* Светлая тема: светлый фон, белые карточки, жёлтые кнопки, эмодзи в меню */
+@import url("theme-light.css");
+/* Оформление текста статей */
+@import url("content.css");

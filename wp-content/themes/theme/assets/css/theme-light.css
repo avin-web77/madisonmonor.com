@@ -1,0 +1,159 @@
+/* Светлая тема для всего сайта: светлый фон, белые карточки с тенью,
+   жёлтые кнопки «Játssz most», эмодзи в меню. Подключается последней в theme.css.
+   Обзоры казино дополнительно используют review-v2.css. */
+
+:root {
+   --ed-paper: #F3F4F8;
+   --ed-card: #FFFFFF;
+   --ed-inset: #F6F7FA;
+   --ed-line: #E6E8EE;
+   --ed-text: #2B2F38;
+   --ed-muted: #6B7280;
+   --rv-line: #E6E8EE;
+   --rv-line-strong: #D5D8E0;
+   --rv-row-alt: #F8F9FB;
+   --rv-nav-bg: rgba(255, 255, 255, .96);
+   --rv-star-off: #DADDE5;
+   --rv-gold: #FFAE1A;
+   --lt-r: 14px;
+   --lt-shadow: 0 1px 2px rgba(20, 22, 28, .04), 0 6px 20px rgba(20, 22, 28, .06);
+   --lt-gold-1: #FFD256;
+   --lt-gold-2: #FFAE1A;
+   --lt-green: #22B067;
+   --lt-red: #EF5B45;
+}
+body { background: var(--ed-paper) !important; }
+.content-card, .content-col { background: transparent !important; box-shadow: none !important; border: 0 !important; }
+
+/* ── Меню с эмодзи ── */
+header nav > ul > li > a { font-size: 13px !important; padding-left: 8px !important; padding-right: 8px !important; letter-spacing: 0 !important; }
+.header_container { max-width: 1480px !important; gap: 24px; }
+header nav { min-width: 0; }
+header nav > ul > li > a::before { margin-right: 5px; font-size: 14px; }
+header nav > ul > li:nth-child(1) > a::before { content: "🏆"; }
+header nav > ul > li:nth-child(2) > a::before { content: "🎁"; }
+header nav > ul > li:nth-child(3) > a::before { content: "🎰"; }
+header nav > ul > li:nth-child(4) > a::before { content: "🏷️"; }
+header nav > ul > li:nth-child(5) > a::before { content: "💳"; }
+header nav > ul > li:nth-child(6) > a::before { content: "🃏"; }
+header nav > ul > li.menu-item-has-children > a::after { display: none !important; }
+@media (min-width: 1101px) and (max-width: 1559px) { .hd-cta { display: none !important; } }
+@media (max-width: 1299px) { header nav > ul > li > a::before { display: none; } }
+
+/* ── Карточки ── */
+.rv-card, .ct-hero, .ct-list, .ct-prose, .ct-toc, .rv-author,
+.au-hero, .cg-hero {
+   background: var(--ed-card) !important;
+   border: 0 !important;
+   border-radius: var(--lt-r) !important;
+   box-shadow: var(--lt-shadow) !important;
+}
+
+/* ── Кнопки «Játssz most» ── */
+.rv-btn, .cg-tile__play {
+   background: linear-gradient(180deg, var(--lt-gold-1), var(--lt-gold-2)) !important;
+   color: #1B1300 !important;
+   border: 0 !important;
+   border-radius: 10px !important;
+   font-weight: 800 !important;
+   box-shadow: 0 2px 0 #E0900B, 0 6px 14px rgba(255, 174, 26, .25) !important;
+}
+.rv-btn:hover, .cg-tile__play:hover { filter: brightness(1.04); transform: translateY(-1px); }
+.rv-btn svg { display: none; }
+.ct-item__rev, .ct-strip__rev, .cg-tile__rev, .ct-more {
+   border-radius: 10px !important;
+}
+
+/* ── Витрина категорий ── */
+.ct-item, .ct-strip {
+   background: var(--ed-card) !important;
+   border: 1px solid var(--ed-line) !important;
+   border-radius: 12px !important;
+}
+.ct-item--first { border: 2px solid var(--lt-gold-2) !important; box-shadow: 0 6px 20px rgba(255, 174, 26, .16) !important; }
+.ct-item__rank { border-radius: 8px !important; background: var(--ed-inset) !important; color: var(--ed-ink) !important; }
+.ct-item--first .ct-item__rank { background: var(--lt-gold-2) !important; color: #1B1300 !important; }
+.ct-item__badge { background: var(--lt-green) !important; color: #fff !important; border-radius: 99px !important; }
+.ct-item__logo, .ct-strip__logo, .ct-mini__logo, .cg-tile__logo { border-radius: 8px !important; }
+.ct-item__bonus span { color: var(--ed-muted) !important; }
+.rv-star.is-on { color: var(--lt-gold-2) !important; }
+
+/* Виджет «Top 3» и вывод — светлые */
+.ct-mini {
+   background: var(--ed-card) !important; color: var(--ed-text) !important;
+   border-radius: var(--lt-r) !important; box-shadow: var(--lt-shadow) !important;
+}
+.ct-mini__title { color: var(--ed-ink) !important; }
+.ct-mini__row { border-color: var(--ed-line) !important; }
+.ct-mini__row b { color: var(--ed-muted) !important; }
+.ct-mini__txt em { color: var(--ed-ink) !important; }
+.ct-mini__txt small { color: var(--ed-muted) !important; }
+.ct-concl {
+   background: #E2F4F4 !important; color: var(--ed-text) !important; border-radius: 12px !important;
+}
+.ct-concl h2, .ct-concl p, .ct-concl__head span { color: var(--ed-text) !important; }
+.ct-concl h2 { color: var(--ed-ink) !important; }
+.ct-concl__head span { color: var(--ed-accent-text) !important; }
+.ct-concl__ava { background: var(--ed-ink) !important; color: #fff !important; }
+
+/* Оглавление */
+.ct-toc a.is-active { background: #E2F4F4 !important; border-radius: 8px; }
+
+/* Плюсы и минусы в статьях — цветные шапки */
+.ct-prose .rv-pc { gap: 16px; }
+.ct-prose .rv-pc__col { background: var(--ed-card) !important; border: 1px solid var(--ed-line) !important; border-radius: 12px !important; overflow: hidden; padding: 0 !important; }
+.ct-prose .rv-pc__title { margin: 0 !important; padding: 11px 16px !important; color: #fff !important; font-weight: 800 !important; }
+.ct-prose .rv-pc__col--pro .rv-pc__title { background: var(--lt-green); }
+.ct-prose .rv-pc__col--con .rv-pc__title { background: var(--lt-red); }
+.ct-prose .rv-pc__col ul { padding: 6px 16px 10px !important; margin: 0 !important; }
+.ct-prose .rv-pc__col--pro li i { background: var(--lt-green) !important; color: #fff !important; }
+.ct-prose .rv-pc__col--con li i { background: var(--lt-red) !important; color: #fff !important; }
+
+/* Карточка автора */
+.rv-author { padding: 24px 26px !important; }
+.rv-author__ava { background: var(--ed-ink) !important; }
+
+/* ── Страница автора и каталог ── */
+.au-stats { border-radius: 12px !important; }
+.au-check { border-radius: 12px !important; }
+.au-x, .au-rv, .au-step, .au-arts a {
+   background: var(--ed-card) !important; border: 1px solid var(--ed-line) !important; border-radius: 12px !important;
+}
+.cg-tools { border-radius: 12px !important; }
+.cg-tile { background: var(--ed-card) !important; border: 1px solid var(--ed-line) !important; border-radius: 12px !important; }
+.cg-tile__score { color: var(--lt-gold-2) !important; }
+
+/* GYIK */
+.faq-item { border-radius: 10px !important; }
+
+/* Страница автора: без чёрных блоков */
+.au-stats { background: var(--ed-accent) !important; }
+.au-stats > * { border-color: rgba(255, 255, 255, .2) !important; }
+.au-check { background: #E2F4F4 !important; }
+.au-check__title, .au-check li { color: var(--ed-ink) !important; }
+.au-check li svg, .au-check li i { color: var(--ed-accent) !important; }
+.au-rv__score { background: linear-gradient(180deg, var(--lt-gold-1), var(--lt-gold-2)) !important; color: #1B1300 !important; border-radius: 6px !important; }
+
+/* Каталог: группы без подложки, плитки — карточки */
+.cg-tools { background: var(--ed-card) !important; box-shadow: var(--lt-shadow) !important; }
+.cg-search { background: var(--ed-inset) !important; border: 1px solid var(--ed-line) !important; border-radius: 10px !important; }
+.cg-az a { color: var(--ed-ink) !important; }
+.cg-az .is-off { color: #C5C9D3 !important; }
+.cg-az a:hover { background: #E2F4F4 !important; color: var(--ed-accent-text) !important; }
+.cg-tile { box-shadow: var(--lt-shadow) !important; border: 0 !important; overflow: hidden; }
+.cg-tile__score { background: linear-gradient(180deg, var(--lt-gold-1), var(--lt-gold-2)) !important; color: #1B1300 !important; border-radius: 6px !important; }
+
+/* Телефон */
+@media (max-width: 768px) {
+   .content-col { padding-left: 16px !important; padding-right: 16px !important; }
+   .ct-hero, .cg-hero, .au-hero { padding: 22px 18px !important; }
+   .ct-hero h1, .cg-hero h1, .au-hero h1 { font-size: 30px !important; line-height: 1.15 !important; overflow-wrap: break-word; }
+   .ct-list { padding: 18px 12px !important; }
+   .ct-list .ct-item { padding: 14px !important; }
+   .ct-prose { padding: 22px 18px !important; }
+   .rv-author { padding: 20px 18px !important; }
+}
+.au-stats span, .au-stats small, .au-stats em { color: rgba(255, 255, 255, .85) !important; }
+@media (max-width: 768px) {
+   .ct-item__badge { white-space: normal !important; font-size: 10.5px !important; max-width: 100%; }
+}

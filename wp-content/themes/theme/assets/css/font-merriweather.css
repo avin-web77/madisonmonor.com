@@ -1,0 +1,33 @@
+/* Шрифты «Merriweather + Merriweather Sans» — плотный, как у новостных порталов. Подключать после font-poster.css */
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Merriweather+Sans:wght@400;500;600;700&display=swap");
+:root {
+   --ed-display: "Merriweather", Georgia, "Times New Roman", serif;
+   --ed-display-w: 900;
+   --ed-display-s: 100%;
+   --ed-display-ls: 0;
+   --ed-mono: "Merriweather Sans", "Helvetica Neue", Arial, sans-serif;
+   --ed-label-w: 600;
+   --ed-label-s: 100%;
+   --ed-label-ls: 0;
+   --ed-body: "Merriweather Sans", "Helvetica Neue", Arial, sans-serif;
+   --ed-hs: 0.74;
+   --ed-lh: 1.2;
+}
+
+/* спокойная типографика: обычный регистр вместо капса */
+.ct-hero h1, .rv-hero__title h1, .rv-h2, .ct-list__head h2, .ct-prose h2, .ct-prose h3,
+.faq-title, .rv-faq .faq-title, .rv-shots .screenshots-title, .rv-author__name, .rv-pc__title,
+.rv-offer__value, .rv-bt__offer, .ct-prose .ct-concl h2, .rv-score__num,
+header nav a, .hd-cta, .rv-btn, .btn-play, .btn-play-lg, .rv-bt-more, .ct-more, .rv-nav__links a,
+.breadcrumb, .footer-col h4, footer h4, .ct-toc summary, .ct-mini__title, .rv-author__kicker,
+.ct-item__badge, .rv-bl-more, .rv-bt__go, .ct-item__rev {
+   text-transform: none !important;
+   letter-spacing: 0 !important;
+}
+.rv-h2::after, .ct-list__head h2::after, .rv-faq .faq-title::after, .rv-shots .screenshots-title::after { content: none !important; }
+/* маленькие метки остаются капсом, но тоньше и без широкой разрядки */
+.rv-hero__coltitle, .rv-offer__label, .ct-item__bonus span, .rv-bt__kind, .ct-concl__head span, .rv-fact__lab {
+   letter-spacing: .04em !important;
+   font-weight: 600 !important;
+}
+.ct-hero h1, .rv-hero__title h1 { letter-spacing: -.01em !important; }

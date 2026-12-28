@@ -1,0 +1,12 @@
+/* Фон «Мятный» для темы Editorial */
+:root {
+   --ed-paper: #E6EFEC;
+   --ed-card: #F6FAF9;
+   --ed-inset: #DAE6E2;
+   --ed-line: #CADAD5;
+   --rv-line-strong: #A9C0B9;
+   --rv-soft-2: #D2E0DB;
+   --rv-star-off: #BFD0CA;
+   --rv-row-alt: #EEF5F3;
+   --rv-nav-bg: #F6FAF9F2;
+}

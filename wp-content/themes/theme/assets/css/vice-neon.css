@@ -1,0 +1,304 @@
+/* ═══════════════════════════════════════════════════════════════
+   Тема «Vice City» — подключается ПОСЛЕДНЕЙ на всех страницах.
+   Убрать тему = убрать <link> на этот файл.
+
+   Роли цветов:
+     Ocean Night  #0B0F2B — фон сайта
+     Sunset Pink  #FF5CA8 — главное действие (кнопки, топ-1, активное), минусы
+     Miami Peach  #FFB86B — звёзды, суммы бонусов, градиенты
+     Vice Cyan    #00F0FF — ссылки, плюсы, значки доверия
+     Neon Purple  #BC6CFF — рамки, свечение, тёмные панели
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+   --vc-night: #0B0F2B;
+   --vc-night-2: #070A1F;
+   --vc-surface: #121741;
+   --vc-surface-2: #1A2052;
+   --vc-surface-3: #252C66;
+   --vc-pink: #FF5CA8;
+   --vc-pink-l: #FF8FC2;
+   --vc-cyan: #00F0FF;
+   --vc-purple: #BC6CFF;
+   --vc-peach: #FFB86B;
+   --vc-text: #D4D3EE;
+   --vc-muted: #9EA1C9;
+   --vc-white: #FFFFFF;
+   --vc-line: rgba(188, 108, 255, .20);
+   --vc-line-strong: rgba(188, 108, 255, .45);
+   --vc-cta: linear-gradient(95deg, #FF5CA8 0%, #FF7F98 55%, #FFB86B 100%);
+   --vc-glow-pink: 0 0 0 1px rgba(255, 92, 168, .35), 0 8px 28px rgba(255, 92, 168, .28);
+
+   /* переменные новых шаблонов (review.css / category.css) */
+   --rv-ink: var(--vc-white);
+   --rv-text: var(--vc-text);
+   --rv-muted: var(--vc-muted);
+   --rv-line: var(--vc-line);
+   --rv-line-strong: var(--vc-line-strong);
+   --rv-soft: var(--vc-surface-2);
+   --rv-soft-2: var(--vc-surface-3);
+   --rv-card: var(--vc-surface);
+   --rv-green: var(--vc-pink);
+   --rv-green-d: var(--vc-pink-l);
+   --rv-green-bg: rgba(255, 92, 168, .14);
+   --rv-on-accent: var(--vc-night);
+   --rv-red: var(--vc-pink);
+   --rv-red-bg: rgba(255, 92, 168, .14);
+   --rv-gold: var(--vc-peach);
+   --rv-dark: var(--vc-night);
+   --rv-dark-2: #3A1D6E;
+   --rv-star-off: rgba(255, 255, 255, .18);
+   --rv-nav-bg: rgba(18, 23, 65, .88);
+   --rv-row-alt: rgba(255, 255, 255, .025);
+   --rv-bar-from: var(--vc-cyan);
+   --rv-pro: var(--vc-cyan);
+   --rv-pro-tint: rgba(0, 240, 255, .12);
+   --rv-pro-bg: rgba(0, 240, 255, .05);
+   --rv-con-bg: rgba(255, 92, 168, .06);
+   --rv-glow: rgba(255, 92, 168, .22);
+   --rv-on-dark-link: var(--vc-cyan);
+}
+
+::selection { background: var(--vc-pink); color: var(--vc-night); }
+
+/* ── Основа ── */
+body {
+   background-color: var(--vc-night);
+   background-image:
+      radial-gradient(1100px 560px at 88% -8%, rgba(255, 92, 168, .16), transparent 62%),
+      radial-gradient(900px 520px at -12% 18%, rgba(188, 108, 255, .14), transparent 60%),
+      radial-gradient(800px 600px at 50% 110%, rgba(0, 240, 255, .07), transparent 60%);
+   background-attachment: fixed;
+   color: var(--vc-text);
+}
+.deco { display: none; }
+
+/* ── Шапка ── */
+header {
+   background: rgba(7, 10, 31, .88);
+   backdrop-filter: blur(10px);
+   border-bottom: 0;
+   position: relative;
+}
+header::after {
+   content: "";
+   position: absolute;
+   left: 0;
+   right: 0;
+   bottom: 0;
+   height: 2px;
+   background: linear-gradient(90deg, var(--vc-pink), var(--vc-purple), var(--vc-cyan));
+   opacity: .85;
+}
+header ul li a, nav a { color: var(--vc-white); }
+nav a:hover { background: rgba(255, 255, 255, .06); color: var(--vc-cyan); }
+nav a.active, nav .current-menu-item > a { color: var(--vc-pink); }
+.sub-menu { background: #11163A; border: 1px solid var(--vc-line); box-shadow: 0 16px 40px rgba(0, 0, 0, .45); }
+.sub-menu .menu-item { color: var(--vc-text); border-bottom-color: var(--vc-line); }
+.sub-menu a:hover { color: var(--vc-cyan); }
+.hamburger { background: var(--vc-pink); box-shadow: 0 0 18px rgba(255, 92, 168, .45); }
+.hamburger span { background: var(--vc-night); }
+
+/* мобильное меню */
+.mob-menu, .mob-submenu-panel { background: var(--vc-night); }
+.mob-menu__top, .mob-submenu-panel__top, .mob-item-row,
+.mob-menu__list > li:not(.menu-item-has-children) > a,
+.mob-submenu-panel__list li a { border-bottom-color: var(--vc-line); }
+.mob-menu__list > li > a, .mob-item-row > a, .mob-submenu-panel__list li a { color: var(--vc-white); }
+.mob-menu__list > li > a:hover, .mob-arrow-btn:hover, .mob-submenu-panel__list li a:hover { color: var(--vc-cyan); }
+.mob-menu__label, .mob-arrow-btn { color: var(--vc-muted); border-left-color: var(--vc-line); }
+.mob-menu__close { background: var(--vc-pink); color: var(--vc-night); }
+.mob-submenu-back { color: var(--vc-pink); }
+
+/* ── Хлебные крошки ── */
+.breadcrumb { color: var(--vc-muted); }
+.breadcrumb a { color: var(--vc-cyan); }
+.breadcrumb span { color: var(--vc-muted); }
+
+/* ── Кнопки новых шаблонов ── */
+.rv-btn--lg, .rv-btn--sm {
+   background: var(--vc-cta);
+   color: var(--vc-night);
+   box-shadow: 0 6px 22px rgba(255, 92, 168, .32);
+}
+.rv-btn--lg:hover, .rv-btn--sm:hover {
+   background: var(--vc-cta);
+   filter: brightness(1.08) saturate(1.1);
+   box-shadow: 0 8px 30px rgba(255, 92, 168, .5);
+}
+.ct-prose .ct-strip .rv-btn { color: var(--vc-night); }
+.rv-btn--ghost { border-color: var(--vc-pink); color: var(--vc-pink-l); }
+.rv-btn--ghost:hover { background: var(--vc-pink); color: var(--vc-night); }
+
+/* ── Карточки: тонкая неоновая рамка ── */
+.rv-card, .rv-hero, .ct-hero, .ct-list, .ct-prose, .ct-toc, .rv-nav {
+   border: 1px solid var(--vc-line);
+   box-shadow: 0 10px 40px rgba(0, 0, 0, .25);
+}
+
+/* Заголовки страниц — градиентный текст */
+.ct-hero h1, .rv-hero__title h1 {
+   background: linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 45%, var(--vc-peach) 75%, var(--vc-pink) 100%);
+   -webkit-background-clip: text;
+   background-clip: text;
+   color: transparent;
+}
+
+/* Значки доверия и иконки фактов — циан */
+.rv-badge--ok { background: rgba(0, 240, 255, .1); color: var(--vc-cyan); }
+.rv-fact__ico { background: rgba(0, 240, 255, .1); color: var(--vc-cyan); }
+.rv-yes { color: var(--vc-cyan); }
+
+/* Оценка */
+.rv-score { background: var(--vc-surface-2); }
+.rv-score__num { background: linear-gradient(135deg, var(--vc-pink), var(--vc-purple)); color: var(--vc-white); box-shadow: 0 0 20px rgba(255, 92, 168, .4); }
+.rv-sc__bar i { background: linear-gradient(90deg, var(--vc-cyan), var(--vc-purple), var(--vc-pink)); box-shadow: 0 0 10px rgba(188, 108, 255, .5); }
+
+/* Бонусная плашка обзора */
+.rv-offer {
+   background: linear-gradient(160deg, #3A1D6E, var(--vc-night) 85%);
+   border: 1px solid rgba(255, 92, 168, .4);
+   box-shadow: 0 0 40px rgba(255, 92, 168, .18);
+}
+.rv-offer__label { color: var(--vc-peach); }
+.rv-offer__value { color: var(--vc-white); }
+
+/* Бонусы обзора */
+.rv-bonus--top { border-color: var(--vc-pink); box-shadow: var(--vc-glow-pink); }
+.rv-bonus--top .rv-bonus__offer { color: var(--vc-peach); }
+.rv-bonus__kind { background: rgba(188, 108, 255, .16); color: #D9B3FF; }
+.rv-chips span { color: var(--vc-text); }
+.rv-chips .rv-chips__more { background: var(--vc-purple); border-color: var(--vc-purple); color: var(--vc-night); }
+
+/* Отзывы и автор */
+.rv-ur-dist__row .rv-sc__bar i { background: var(--vc-peach); box-shadow: none; }
+.rv-ur__ava--empty { color: var(--vc-white) !important; }
+.rv-author { border-left-color: var(--vc-pink); }
+.rv-author__kicker { color: var(--vc-pink-l); }
+.rv-author__ava--empty, .rv-byline__ava--empty { background: linear-gradient(135deg, var(--vc-pink), var(--vc-purple)); color: var(--vc-white); }
+
+/* ── Витрина ── */
+.ct-item { background: var(--vc-surface); }
+.ct-item:hover { border-color: var(--vc-line-strong); box-shadow: 0 0 24px rgba(188, 108, 255, .18); }
+.ct-item--first {
+   border-color: var(--vc-pink);
+   background: linear-gradient(100deg, rgba(255, 92, 168, .16), var(--vc-surface) 60%);
+   box-shadow: var(--vc-glow-pink);
+}
+.ct-item--first .ct-item__rank { background: var(--vc-pink); color: var(--vc-night); }
+.ct-item__badge { background: var(--vc-pink); color: var(--vc-night); }
+.ct-item__bonus b { color: var(--vc-peach); }
+.ct-item__rev:hover, .ct-item__name a:hover { color: var(--vc-cyan); }
+.ct-more { border-color: var(--vc-line-strong); color: var(--vc-text); }
+.ct-more:hover { border-color: var(--vc-pink); color: var(--vc-pink-l); }
+
+/* ── Статья ── */
+.ct-prose a { color: var(--vc-cyan); text-decoration-color: rgba(0, 240, 255, .4); }
+.ct-prose h2 { border-top-color: var(--vc-line); }
+.ct-prose h3 { border-left-color: var(--vc-pink); }
+.ct-prose th { background: var(--vc-surface-2); }
+.ct-strip { background: var(--vc-surface-2); }
+.ct-strip__info > span:last-child { color: var(--vc-peach); }
+.ct-concl { background: linear-gradient(160deg, #3A1D6E, var(--vc-night) 90%); border: 1px solid rgba(255, 92, 168, .35); }
+.ct-concl__head span { color: var(--vc-peach); }
+.ct-concl__ava--empty { background: linear-gradient(135deg, var(--vc-pink), var(--vc-purple)); }
+.ct-toc a.is-active { background: rgba(255, 92, 168, .12); color: var(--vc-pink-l); border-left-color: var(--vc-pink); }
+.ct-mini { background: linear-gradient(160deg, #2A1658, var(--vc-night)); border: 1px solid var(--vc-line); }
+.ct-mini__title { color: var(--vc-peach); }
+
+/* ── FAQ (все страницы) ── */
+.faq-title { color: var(--vc-white); }
+.faq-item, .rv-faq .faq-item { background: var(--vc-surface-2); border: 1px solid var(--vc-line); }
+.rv-faq .faq-item.open, .faq-item.open { border-color: var(--vc-pink); }
+.faq-q-left { color: var(--vc-white); }
+.faq-arrow { color: var(--vc-pink); }
+.faq-a { color: var(--vc-text); }
+
+/* ── Подвал ── */
+footer { background: var(--vc-night-2); border-top: 1px solid var(--vc-line); position: relative; }
+footer::before {
+   content: "";
+   position: absolute;
+   left: 0;
+   right: 0;
+   top: -1px;
+   height: 2px;
+   background: linear-gradient(90deg, var(--vc-cyan), var(--vc-purple), var(--vc-pink));
+   opacity: .7;
+}
+.footer-col h4, footer h4 { color: var(--vc-peach); }
+.footer-col a { color: var(--vc-text); }
+.footer-col a:hover { color: var(--vc-cyan); }
+.footer-divider { border-top-color: var(--vc-line); }
+.footer-copy { color: var(--vc-muted); }
+.cookie-bar { background: rgba(7, 10, 31, .96); border-top: 1px solid var(--vc-line); }
+.cookie-bar a { color: var(--vc-cyan); }
+.cookie-bar span { color: var(--vc-text); }
+.cookie-close { color: var(--vc-muted); }
+.scroll-top {
+   background-color: var(--vc-pink);
+   border-color: var(--vc-pink);
+   box-shadow: 0 0 18px rgba(255, 92, 168, .5);
+}
+
+/* ═════ Старые блоки (страницы, ещё не переведённые на новые шаблоны) ═════ */
+.hero-card, .section-card, .review-logo-card, .review-info-card,
+.currencies-card, .bonus-table-card, .casino-table__head, .casino-row {
+   background: var(--vc-surface);
+   color: var(--vc-text);
+}
+.hero-card { border: 1px solid var(--vc-line); }
+.hero-card h1, .hero-card h2, .hero-card h3, .section-card h2, .section-card h3,
+.review-info-left h1, .review-info-left .bonus-line, .currencies-card h3,
+.bonus-table-card h2, .screenshots-title, .toc-header h3, .info-value { color: var(--vc-white); }
+.hero-card p, .section-card p, .hero-card ol li, ul li, .numbered-list li, .green-list li,
+.content-table td, .bonus-table tbody td, .info-label { color: var(--vc-text); }
+.hero-card a, .section-card a, .green-list a, .toc-body a, .cookie-bar a { color: var(--vc-cyan); }
+.hero-card ul li:before { background: var(--vc-peach); border-color: var(--vc-pink); }
+.hero-card ol li::before, .num-badge { border-color: var(--vc-pink); color: var(--vc-pink); }
+.green-list li::before { background: var(--vc-cyan); }
+.toc-card { background: var(--vc-surface-2); }
+.toc-arrow { color: var(--vc-pink); }
+.content-table th, .bonus-table thead tr { background: var(--vc-surface-2); color: var(--vc-muted); border-bottom-color: var(--vc-line); }
+.bonus-table thead th { color: var(--vc-muted); }
+.content-table td, .bonus-table tbody tr { border-bottom-color: var(--vc-line); }
+.content-table tr:hover td { background: var(--vc-surface-2); }
+.info-grid, .info-row, .info-cell:first-child, .info-cell:last-child { border-color: var(--vc-line); }
+.check-icon { border-color: var(--vc-cyan); color: var(--vc-cyan); }
+.currency-pill { background: var(--vc-surface-2); color: var(--vc-text); }
+
+.btn-play, .btn-play-lg,
+.casino-card .btn-play,
+.casino-table .play-cell .btn-play, .casino-table .casino-col--play .btn-play {
+   background: var(--vc-cta);
+   color: var(--vc-night);
+   box-shadow: 0 6px 22px rgba(255, 92, 168, .32);
+}
+.btn-play:hover, .btn-play-lg:hover,
+.casino-card .btn-play:hover,
+.casino-table .play-cell .btn-play:hover, .casino-table .casino-col--play .btn-play:hover {
+   background: var(--vc-cta);
+   color: var(--vc-night);
+   filter: brightness(1.08);
+}
+.btn-play-lg .play-icon { border-color: transparent transparent transparent var(--vc-night); }
+.casino-card { background: var(--vc-surface); border: 1px solid var(--vc-line); }
+.casino-card:hover { background: var(--vc-surface-2); }
+.casino-card .casino-name, .casino-card .casino-name a, .casino-table .casino-col--name a { color: var(--vc-white) !important; }
+.casino-card .bonus-label, .casino-table__head .casino-col { color: var(--vc-muted); }
+.casino-card .bonus-value, .casino-table .bonus-cell { color: var(--vc-peach); }
+.casino-card .top-badge { color: var(--vc-pink); border-color: var(--vc-pink); }
+.casino-card .review-link, .casino-card .review-link:hover,
+.casino-table .review-sub, .casino-table .review-sub:hover { color: var(--vc-muted); }
+.casino-card .review-link::after { background: var(--vc-muted); }
+.casino-row { border-bottom-color: var(--vc-night); }
+.casino-row:hover { background: var(--vc-surface-2); }
+.casino-table .row-num { background: var(--vc-surface-2); border-color: var(--vc-line); color: var(--vc-white); }
+.sticky-play-bar { background: var(--vc-cta); }
+.sticky-play-bar a { color: var(--vc-night); }
+.plus-minus { background: var(--vc-surface-2) !important; }
+.pluses__title { color: var(--vc-cyan) !important; }
+.minuses__title { color: var(--vc-pink) !important; }
+
+/* Логотип сайта: в исходнике белая надпись на квадрате цвета старой шапки.
+   Подменяем на прозрачную версию (на живом сайте лучше заменить сам файл). */
+header .logo_img { content: url(../../../../uploads/logos/site-logo.png); }

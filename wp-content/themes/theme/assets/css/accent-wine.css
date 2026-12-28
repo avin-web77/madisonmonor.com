@@ -1,0 +1,8 @@
+/* Акцент «винный» для темы Editorial */
+:root {
+   --ed-accent: #8E1F3B;
+   --ed-on-accent: #FFFFFF;
+   --ed-accent-text: #8E1F3B;
+   --ed-accent-tint: #F1DFE3;
+   --ed-accent-on-dark: #F09AB0;
+}

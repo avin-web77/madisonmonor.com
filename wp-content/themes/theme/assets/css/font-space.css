@@ -1,0 +1,15 @@
+/* Шрифты «Space Grotesk + Space Mono» — подключать после font-poster.css */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap");
+:root {
+   --ed-display: "Space Grotesk", "Arial Narrow", sans-serif;
+   --ed-display-w: 700;
+   --ed-display-s: 100%;
+   --ed-display-ls: -.02em;
+   --ed-mono: "Space Mono", "Helvetica Neue", Arial, sans-serif;
+   --ed-label-w: 700;
+   --ed-label-s: 100%;
+   --ed-label-ls: .02em;
+   --ed-body: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+   --ed-hs: 0.8;
+   --ed-lh: 1.05;
+}

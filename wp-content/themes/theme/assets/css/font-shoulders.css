@@ -1,0 +1,15 @@
+/* Шрифты «Big Shoulders + IBM Plex Sans» — подключать после font-poster.css */
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Big+Shoulders+Text:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap");
+:root {
+   --ed-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+   --ed-display-w: 900;
+   --ed-display-s: 100%;
+   --ed-display-ls: .005em;
+   --ed-mono: "Big Shoulders Text", "Helvetica Neue", Arial, sans-serif;
+   --ed-label-w: 800;
+   --ed-label-s: 100%;
+   --ed-label-ls: .06em;
+   --ed-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+   --ed-hs: 1.1;
+   --ed-lh: 1;
+}

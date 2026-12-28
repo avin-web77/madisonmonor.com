@@ -1,0 +1,15 @@
+/* Шрифты «Barlow Condensed + Barlow» — подключать после font-poster.css */
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap");
+:root {
+   --ed-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+   --ed-display-w: 800;
+   --ed-display-s: 100%;
+   --ed-display-ls: 0;
+   --ed-mono: "Barlow Condensed", "Helvetica Neue", Arial, sans-serif;
+   --ed-label-w: 700;
+   --ed-label-s: 100%;
+   --ed-label-ls: .06em;
+   --ed-body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+   --ed-hs: 1.08;
+   --ed-lh: 1;
+}

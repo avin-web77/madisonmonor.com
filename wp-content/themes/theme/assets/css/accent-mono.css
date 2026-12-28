@@ -1,0 +1,12 @@
+/* Акцент «без цвета» для темы Editorial */
+:root {
+   --ed-accent: #161616;
+   --ed-on-accent: #F7F4EE;
+   --ed-accent-text: #161616;
+   --ed-accent-tint: #E2DDD2;
+   --ed-accent-on-dark: #F7F4EE;
+}
+/* в монохроме бонусная плашка чёрная — кнопку в ней делаем светлой */
+.rv-offer .rv-btn--lg { background: var(--ed-card); color: var(--ed-ink); }
+.rv-offer .rv-btn--lg:hover { background: #FFFFFF; }
+.rv-score__num { background: var(--ed-inset); color: var(--ed-ink); }

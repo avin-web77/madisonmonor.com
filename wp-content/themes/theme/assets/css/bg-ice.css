@@ -1,0 +1,12 @@
+/* Фон «Ледяной бирюзовый» для темы Editorial */
+:root {
+   --ed-paper: #E3F1F1;
+   --ed-card: #F5FBFB;
+   --ed-inset: #D5E9E9;
+   --ed-line: #C3DCDC;
+   --rv-line-strong: #9FC3C3;
+   --rv-soft-2: #CDE3E3;
+   --rv-star-off: #B8D3D3;
+   --rv-row-alt: #ECF6F6;
+   --rv-nav-bg: #F5FBFBF2;
+}

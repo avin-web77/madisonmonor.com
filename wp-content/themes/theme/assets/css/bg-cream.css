@@ -1,0 +1,12 @@
+/* Фон «Кремовый (сейчас)» для темы Editorial */
+:root {
+   --ed-paper: #EEEAE2;
+   --ed-card: #F7F4EE;
+   --ed-inset: #E7E2D8;
+   --ed-line: #D9D3C7;
+   --rv-line-strong: #BDB5A6;
+   --rv-soft-2: #DCD6CA;
+   --rv-star-off: #CFC8BB;
+   --rv-row-alt: #F2EEE7;
+   --rv-nav-bg: #F7F4EEF2;
+}

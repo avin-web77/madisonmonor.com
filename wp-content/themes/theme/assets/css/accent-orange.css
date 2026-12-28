@@ -1,0 +1,8 @@
+/* Акцент «оранжевый» для темы Editorial */
+:root {
+   --ed-accent: #E8521E;
+   --ed-on-accent: #161616;
+   --ed-accent-text: #B8400F;
+   --ed-accent-tint: #F8E3D6;
+   --ed-accent-on-dark: #E8521E;
+}

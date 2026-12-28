@@ -1,0 +1,15 @@
+/* Шрифты «Unbounded + Manrope (широкий)» — подключать после font-poster.css */
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Manrope:wght@400;500;600;700;800&display=swap");
+:root {
+   --ed-display: "Unbounded", "Arial Narrow", sans-serif;
+   --ed-display-w: 800;
+   --ed-display-s: 100%;
+   --ed-display-ls: -.01em;
+   --ed-mono: "Manrope", "Helvetica Neue", Arial, sans-serif;
+   --ed-label-w: 800;
+   --ed-label-s: 100%;
+   --ed-label-ls: .05em;
+   --ed-body: "Manrope", "Helvetica Neue", Arial, sans-serif;
+   --ed-hs: 0.66;
+   --ed-lh: 1.15;
+}

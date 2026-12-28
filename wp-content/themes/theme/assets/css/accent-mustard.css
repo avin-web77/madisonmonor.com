@@ -1,0 +1,8 @@
+/* Акцент «горчичный» для темы Editorial */
+:root {
+   --ed-accent: #E4B23A;
+   --ed-on-accent: #161616;
+   --ed-accent-text: #8A6510;
+   --ed-accent-tint: #F6EACB;
+   --ed-accent-on-dark: #E4B23A;
+}

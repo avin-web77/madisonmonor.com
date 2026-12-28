@@ -1,0 +1,111 @@
+/* ═══════════════════════════════════════════════════════════════
+   «Összes online kaszinó» — каталог A–Z. Разметку создаёт tools/build_casinos.py.
+   ═══════════════════════════════════════════════════════════════ */
+.cg-page { display: flex; flex-direction: column; gap: 16px; margin: 10px 0 60px; }
+
+.cg-hero { padding: 36px 40px !important; }
+.cg-hero h1 { margin: 0 0 12px; font-size: 44px; line-height: 1.08; font-weight: 700; letter-spacing: -.015em; color: var(--rv-ink); }
+.cg-intro { margin: 0; max-width: 720px; font-size: 16.5px; line-height: 1.6; color: var(--rv-text); }
+.cg-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 18px; font-size: 14px; color: var(--rv-muted); }
+.cg-meta b { color: var(--rv-ink); }
+.cg-meta .rv-byline { color: var(--rv-muted); text-decoration: none; }
+
+/* поиск + алфавит — прилипают под шапкой */
+.cg-tools {
+   position: sticky;
+   top: 76px;
+   z-index: 5;
+   display: flex;
+   align-items: center;
+   gap: 20px;
+   padding: 12px 16px;
+   background: var(--ed-ink, #161616);
+}
+.cg-search { display: flex; align-items: center; gap: 10px; flex: 0 0 320px; padding: 0 14px; height: 42px; background: #fff; color: var(--rv-muted); }
+.cg-search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; color: var(--rv-ink); }
+.cg-az { display: flex; flex-wrap: wrap; gap: 2px; }
+.cg-az a, .cg-az span {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   min-width: 28px;
+   height: 32px;
+   padding: 0 5px;
+   font-size: 14px;
+   font-weight: 700;
+   text-decoration: none;
+}
+.cg-az a { color: #fff; }
+.cg-az a:hover { background: var(--rv-green); color: var(--rv-on-accent); }
+.cg-az .is-off { color: #55524C; font-weight: 500; }
+
+/* группы по буквам */
+.cg-list { display: flex; flex-direction: column; gap: 34px; padding-top: 10px; }
+.cg-group { scroll-margin-top: 150px; }
+.cg-letter { display: flex; align-items: center; gap: 16px; margin: 0 0 14px; font-size: 30px; font-weight: 700; color: var(--rv-ink); }
+.cg-letter::after { content: ""; flex: 1; height: 1px; background: var(--rv-line); }
+.cg-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+/* плитка казино */
+.cg-tile {
+   display: flex;
+   flex-direction: column;
+   background: var(--rv-card);
+   border: 1px solid var(--rv-line);
+   transition: border-color .15s ease, transform .15s ease;
+}
+.cg-tile:hover { border-color: var(--rv-ink); transform: translateY(-2px); }
+.cg-tile[hidden], .cg-group[hidden] { display: none !important; }
+.cg-tile__logo { display: block; width: 100%; border-radius: 0 !important; outline: 0 !important; }
+.cg-tile__body { flex: 1; padding: 14px 16px 6px; }
+.cg-tile__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cg-tile__name { font-size: 17px; font-weight: 700; color: var(--rv-ink); text-decoration: none; }
+.cg-tile__name:hover { color: var(--rv-green-d); }
+.cg-tile__score { flex: none; padding: 4px 8px; background: var(--rv-ink); color: var(--rv-card); font-size: 13px; font-weight: 700; }
+.cg-tile__bonus { margin: 8px 0 0; font-size: 14px; line-height: 1.45; font-weight: 600; color: var(--rv-text); }
+.cg-tile__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 16px 16px; }
+.cg-tile__btns a {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   height: 40px;
+   font-size: 14px;
+   font-weight: 700;
+   text-decoration: none;
+}
+.cg-tile__rev { border: 1px solid var(--rv-ink); color: var(--rv-ink); }
+.cg-tile__rev:hover { background: var(--rv-ink); color: var(--rv-card); }
+.cg-tile__play { background: var(--rv-green); color: var(--rv-on-accent); }
+.cg-tile__play:hover { background: var(--rv-ink); color: var(--rv-card); }
+.cg-empty { margin: 10px 0; padding: 30px; background: var(--rv-soft); text-align: center; font-size: 16px; color: var(--rv-muted); }
+
+@media (max-width: 1100px) {
+   .cg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+   .cg-tools { flex-direction: column; align-items: stretch; top: 62px; }
+   .cg-search { flex-basis: auto; }
+}
+@media (max-width: 760px) {
+   .cg-hero { padding: 24px 18px !important; }
+   .cg-hero h1 { font-size: 32px; }
+   .cg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+   .cg-tools { padding: 10px; gap: 10px; }
+   .cg-az { flex-wrap: nowrap; overflow-x: auto; }
+   .cg-tile__body { padding: 10px 10px 4px; }
+   .cg-tile__name { font-size: 15px; }
+   .cg-tile__bonus { font-size: 13px; }
+   .cg-tile__btns { grid-template-columns: 1fr; padding: 10px; gap: 6px; }
+   .cg-tile__btns a { height: 36px; font-size: 13px; }
+}
+
+/* плотная раскладка: группы букв текут одна за другой, плитки фиксированной ширины */
+@media (min-width: 761px) {
+   .cg-list { flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 30px 12px; }
+   .cg-group { flex: 0 0 auto; max-width: 100%; }
+   .cg-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+   .cg-tile { width: 232px; }
+   .cg-letter { font-size: 24px; margin-bottom: 12px; }
+   .cg-empty { flex-basis: 100%; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+   .cg-tile { width: 216px; }
+}

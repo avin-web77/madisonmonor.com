@@ -1,0 +1,248 @@
+/* ═══════════════════════════════════════════════════════════════
+   Тема «Editorial» — кремовый фон, почти чёрный, один акцентный цвет,
+   узкие заголовки капсом (Anton) + моноширинные подписи (JetBrains Mono),
+   почти квадратные углы.
+
+   Акцентный цвет задаётся 5 переменными --ed-accent* ниже.
+   Готовые варианты акцента: accent-*.css (подключаются в theme.css после этой темы).
+   ═══════════════════════════════════════════════════════════════ */
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;700&display=swap");
+
+:root {
+   --ed-paper: #EEEAE2;
+   --ed-card: #F7F4EE;
+   --ed-inset: #E7E2D8;
+   --ed-ink: #161616;
+   --ed-ink-2: #222222;
+   --ed-text: #2E2C29;
+   --ed-muted: #6E6960;
+   --ed-line: #D9D3C7;
+   --ed-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+   --ed-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+   /* Акцент (по умолчанию — оранжевый) */
+   --ed-accent: #E8521E;          /* заливки: кнопки, плашки */
+   --ed-on-accent: #161616;       /* текст поверх заливки акцентом */
+   --ed-accent-text: #B8400F;     /* акцент для текста/ссылок на светлом */
+   --ed-accent-tint: #F8E3D6;     /* светлая подложка */
+   --ed-accent-on-dark: #E8521E;  /* акцент на чёрном (шапка, подвал) */
+}
+
+/* переменные новых шаблонов (review.css / category.css) — выводятся из темы */
+:root {
+   --rv-ink: var(--ed-ink);
+   --rv-text: var(--ed-text);
+   --rv-muted: var(--ed-muted);
+   --rv-line: var(--ed-line);
+   --rv-line-strong: #BDB5A6;
+   --rv-soft: var(--ed-inset);
+   --rv-soft-2: #DCD6CA;
+   --rv-card: var(--ed-card);
+   --rv-radius: 4px;
+   --rv-green: var(--ed-accent);
+   --rv-green-d: var(--ed-accent-text);
+   --rv-green-bg: var(--ed-accent-tint);
+   --rv-on-accent: var(--ed-on-accent);
+   --rv-red: var(--ed-accent-text);
+   --rv-red-bg: var(--ed-accent-tint);
+   --rv-gold: var(--ed-accent);
+   --rv-dark: var(--ed-ink);
+   --rv-dark-2: var(--ed-ink-2);
+   --rv-star-off: #CFC8BB;
+   --rv-nav-bg: rgba(247, 244, 238, .95);
+   --rv-row-alt: #F2EEE7;
+   --rv-bar-from: var(--ed-accent);
+   --rv-pro: var(--ed-ink);
+   --rv-pro-tint: var(--ed-inset);
+   --rv-pro-bg: var(--ed-card);
+   --rv-con-bg: var(--ed-card);
+   --rv-glow: transparent;
+   --rv-on-dark-link: var(--ed-accent-on-dark);
+}
+
+::selection { background: var(--ed-accent); color: var(--ed-on-accent); }
+
+/* ── Почти квадратные углы у всех блоков новых шаблонов ── */
+[class^="rv-"], [class*=" rv-"], [class^="ct-"], [class*=" ct-"], .brand-logo.brand-logo,
+.faq-item, .rv-faq .faq-item { border-radius: 3px !important; }
+.rv-author__ava, .rv-byline__ava, .ct-concl__ava, .rv-ur__ava { border-radius: 50% !important; }
+.rv-card, .rv-hero, .ct-hero, .ct-list, .ct-prose, .ct-toc, .rv-nav { box-shadow: none; border: 1px solid var(--ed-line); }
+
+/* ── Основа ── */
+body { background: var(--ed-paper); color: var(--ed-text); }
+.deco { display: none; }
+
+/* ── Типографика ── */
+.ct-hero h1, .rv-hero__title h1,
+.rv-h2, .ct-list__head h2, .ct-prose h2, .faq-title, .rv-faq .faq-title,
+.rv-shots .screenshots-title, .rv-author__name, .rv-pc__title, .ct-prose .ct-concl h2 {
+   font-family: var(--ed-display);
+   font-weight: 400;
+   text-transform: uppercase;
+   letter-spacing: .01em;
+   line-height: 1.05;
+   color: var(--ed-ink);
+}
+.ct-hero h1 { font-size: 46px; }
+.rv-hero__title h1 { font-size: 36px; }
+.rv-h2, .ct-list__head h2, .faq-title, .rv-faq .faq-title, .rv-shots .screenshots-title { font-size: 28px; }
+.ct-prose h2 { font-size: 32px; }
+.rv-h2::after, .ct-list__head h2::after, .rv-faq .faq-title::after, .rv-shots .screenshots-title::after { content: " —"; }
+
+.rv-hero__coltitle, .rv-offer__label, .rv-offer__terms dt, .rv-hero__date, .ct-meta, .ct-list__head span,
+.ct-item__bonus span, .ct-item__rank, .ct-item__badge, .ct-item__rev, .rv-bl__kind, .rv-bl__go, .rv-bl-more,
+.rv-fact__lab, .rv-badge, .rv-nav__links a, .ct-toc summary, .ct-toc a::before, .ct-mini__title,
+.rv-author__kicker, .ct-concl__head span, .rv-btn, .ct-more, .rv-chips span,
+.rv-score__txt span, .rv-ur__who span, .rv-author__stats span, .breadcrumb {
+   font-family: var(--ed-mono);
+   letter-spacing: .02em;
+}
+.rv-btn, .ct-item__badge, .rv-nav__links a, .ct-toc summary, .ct-mini__title, .rv-author__kicker,
+.ct-concl__head span, .rv-offer__label, .rv-hero__coltitle, .ct-item__bonus span { text-transform: uppercase; }
+.rv-btn { font-size: 13px !important; font-weight: 700; letter-spacing: .06em; }
+
+/* ── Шапка / подвал ── */
+header { background: var(--ed-ink); border-bottom: 3px solid var(--ed-accent); }
+header ul li a, nav a { color: #F1EEE8; font-family: var(--ed-mono); text-transform: uppercase; font-size: 12.5px; letter-spacing: .05em; }
+nav a:hover { background: rgba(255, 255, 255, .06); color: var(--ed-accent-on-dark); }
+nav a.active, nav .current-menu-item > a { color: var(--ed-accent-on-dark); }
+.sub-menu { background: var(--ed-ink); }
+.hamburger { background: var(--ed-accent); border-radius: 3px; }
+.hamburger span { background: var(--ed-on-accent); }
+.mob-menu__close { background: var(--ed-accent); color: var(--ed-on-accent); }
+.mob-menu__list > li > a:hover, .mob-arrow-btn:hover, .mob-submenu-panel__list li a:hover { color: var(--ed-accent-text); }
+
+footer { background: var(--ed-ink); border-top: 3px solid var(--ed-accent); }
+.footer-col h4, footer h4 { color: var(--ed-accent-on-dark); font-family: var(--ed-mono); text-transform: uppercase; letter-spacing: .06em; }
+.footer-col a { color: #E9E5DD; }
+.footer-col a:hover { color: var(--ed-accent-on-dark); }
+.cookie-bar { background: var(--ed-ink); }
+.cookie-bar a { color: var(--ed-accent-on-dark); }
+.scroll-top { background-color: var(--ed-accent); border-color: var(--ed-accent); border-radius: 3px; }
+
+.breadcrumb { font-size: 12px; text-transform: uppercase; }
+.breadcrumb a { color: var(--ed-accent-text); }
+
+/* ── Кнопки ── */
+.rv-btn--lg, .rv-btn--sm { background: var(--ed-accent); color: var(--ed-on-accent); }
+.rv-btn--lg:hover, .rv-btn--sm:hover { background: var(--ed-ink); color: var(--ed-card); transform: none; }
+.rv-btn--ghost { border-color: var(--ed-ink); color: var(--ed-ink); }
+.rv-btn--ghost:hover { background: var(--ed-ink); color: var(--ed-card); }
+.ct-prose .ct-strip .rv-btn { color: var(--ed-on-accent); }
+.ct-prose .ct-strip .rv-btn:hover { color: var(--ed-card); }
+
+/* ── Карточка бренда (обзор) ── */
+.rv-badge--ok { background: var(--ed-ink); color: var(--ed-card); }
+.rv-score { background: var(--ed-inset); }
+.rv-score__num { background: var(--ed-ink); color: var(--ed-card); font-family: var(--ed-display); font-weight: 400; font-size: 28px; }
+.rv-fact__ico { background: var(--ed-inset); color: var(--ed-ink); }
+.rv-yes { color: var(--ed-ink); }
+.rv-list--pro i, .rv-pc .rv-pc__col--pro li i { background: var(--ed-ink) !important; color: var(--ed-card); }
+.rv-list--con i, .rv-pc .rv-pc__col--con li i { background: var(--ed-accent) !important; color: var(--ed-on-accent); }
+
+/* Бонусная плашка — блок цвета акцента */
+.rv-offer { background: var(--ed-accent); color: var(--ed-on-accent); }
+.rv-offer__label { color: var(--ed-on-accent); }
+.rv-offer__value { font-family: var(--ed-display); font-weight: 400; text-transform: uppercase; font-size: 30px; line-height: 1.05; color: var(--ed-on-accent); }
+.rv-offer__terms div { border-top-color: color-mix(in srgb, var(--ed-on-accent) 25%, transparent); }
+.rv-offer__terms dt, .rv-offer__note { color: var(--ed-on-accent); opacity: .72; }
+.rv-offer__terms dd { color: var(--ed-on-accent); }
+.rv-offer .rv-btn--lg { background: var(--ed-ink); color: var(--ed-card); }
+.rv-offer .rv-btn--lg:hover { background: #000; }
+
+/* Плюсы/минусы */
+.rv-pc__col--pro { background: var(--ed-card); border: 1px solid var(--ed-line); border-top: 4px solid var(--ed-ink); }
+.rv-pc__col--con { background: var(--ed-card); border: 1px solid var(--ed-line); border-top: 4px solid var(--ed-accent); }
+
+/* Бонусы-список */
+.rv-bl--top { background: var(--ed-accent-tint); }
+.rv-bl__go { color: var(--ed-accent-text); }
+
+/* Метки, чипы */
+.rv-bonus__kind { background: var(--ed-inset); color: var(--ed-ink); }
+.rv-chips span { background: var(--ed-card); border-color: var(--ed-line); }
+.rv-chips .rv-chips__more { background: var(--ed-ink); border-color: var(--ed-ink); color: var(--ed-card); }
+.rv-author__kicker { color: var(--ed-accent-text); }
+.rv-author__ava--empty, .rv-byline__ava--empty, .ct-concl__ava--empty { background: var(--ed-ink); color: var(--ed-card); }
+.rv-ur-dist__row .rv-sc__bar i { background: var(--ed-accent); }
+
+/* ── Витрина ── */
+.ct-item { background: var(--ed-card); border-color: var(--ed-line); }
+.ct-item:hover { border-color: var(--ed-ink); box-shadow: none; }
+.ct-item__rank { background: var(--ed-inset); color: var(--ed-ink); font-size: 13px; }
+.ct-item--first { border: 2px solid var(--ed-ink); background: var(--ed-card); }
+.ct-item--first .ct-item__rank { background: var(--ed-accent); color: var(--ed-on-accent); }
+.ct-item__badge { background: var(--ed-ink); color: var(--ed-card); }
+.ct-item__name a { font-weight: 800; }
+.ct-more { border-color: var(--ed-ink); border-style: solid; color: var(--ed-ink); text-transform: uppercase; font-size: 12.5px; }
+.ct-more:hover { background: var(--ed-ink); color: var(--ed-card); border-color: var(--ed-ink); }
+.ct-hero::after { display: none; }
+
+/* ── Статья ── */
+.ct-prose a { color: var(--ed-accent-text); text-decoration-color: color-mix(in srgb, var(--ed-accent-text) 45%, transparent); }
+.ct-prose h2 { border-top: 2px solid var(--ed-ink); }
+.ct-strip { background: var(--ed-inset); }
+.ct-concl { background: var(--ed-ink); color: #DDD8CE; }
+.ct-concl__head span { color: var(--ed-accent-on-dark); }
+.ct-prose .ct-concl h2 { color: var(--ed-card); }
+.ct-toc a.is-active { background: var(--ed-accent-tint); color: var(--ed-ink); }
+.ct-mini { background: var(--ed-ink); }
+.ct-mini__title { color: var(--ed-accent-on-dark); }
+
+/* ── FAQ ── */
+.faq-item, .rv-faq .faq-item { background: var(--ed-card); border: 1px solid var(--ed-line); }
+.rv-faq .faq-item.open, .faq-item.open { border-color: var(--ed-ink); }
+.faq-arrow { color: var(--ed-accent-text); }
+
+/* ═════ Старые блоки (страницы, ещё не переведённые на новые шаблоны) ═════ */
+.hero-card, .section-card, .review-logo-card, .review-info-card, .currencies-card, .bonus-table-card,
+.casino-table__head, .casino-row { background: var(--ed-card); }
+.hero-card a, .section-card a, .green-list a, .toc-body a { color: var(--ed-accent-text); }
+.hero-card ol li::before, .num-badge, .check-icon { border-color: var(--ed-accent); color: var(--ed-accent-text); }
+.green-list li::before { background: var(--ed-accent); }
+.btn-play, .btn-play-lg, .casino-card .btn-play,
+.casino-table .play-cell .btn-play, .casino-table .casino-col--play .btn-play {
+   background: var(--ed-accent);
+   color: var(--ed-on-accent);
+   border-radius: 3px;
+   font-family: var(--ed-mono);
+}
+.btn-play:hover, .btn-play-lg:hover, .casino-card .btn-play:hover,
+.casino-table .play-cell .btn-play:hover, .casino-table .casino-col--play .btn-play:hover {
+   background: var(--ed-ink);
+   color: var(--ed-card);
+}
+.btn-play-lg .play-icon { border-color: transparent transparent transparent var(--ed-on-accent); }
+.casino-card .top-badge { color: var(--ed-accent-text); border-color: var(--ed-accent); }
+.sticky-play-bar { background: var(--ed-accent); }
+.sticky-play-bar a { color: var(--ed-on-accent); }
+.pluses__title { color: var(--ed-ink) !important; }
+.minuses__title { color: var(--ed-accent-text) !important; }
+
+/* ═════ Разделение блоков без полосок ═════
+   Разделы статьи отделяются воздухом (большой отступ сверху),
+   а не линиями; подзаголовки — без вертикальной планки. */
+.ct-prose { counter-reset: ed-sec; }
+.ct-prose h2, .ct-prose > h2:first-child {
+   border-top: 0 !important;
+   padding-top: 0 !important;
+   margin-top: 64px;
+   counter-increment: ed-sec;
+}
+.ct-prose > h2:first-child, .ct-prose > p:first-child + h2 { margin-top: 8px; }
+.ct-prose h2::before { content: none; }
+.ct-prose .ct-concl h2 { margin-top: 0; }
+.ct-prose .ct-concl h2::before { display: none; }
+.ct-prose h3 {
+   border-left: 0 !important;
+   padding-left: 0 !important;
+   margin-top: 40px;
+}
+
+/* Плюсы / минусы: без толстых планок сверху, колонки различаются подложкой */
+.rv-pc__col--pro, .rv-pc__col--con { border: 0 !important; }
+.rv-pc__col--pro { background: var(--ed-inset) !important; }
+.rv-pc__col--con { background: var(--ed-accent-tint) !important; }
+
+/* Карточка автора: без полоски слева, выделена тёмной подложкой */
+.rv-author { border-left: 0 !important; background: var(--ed-inset) !important; }

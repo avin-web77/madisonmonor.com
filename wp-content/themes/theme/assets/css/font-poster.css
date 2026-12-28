@@ -1,0 +1,54 @@
+/* ═══════════════════════════════════════════════════════════════
+   Шрифтовой слой. Все начертания задаются переменными, поэтому
+   варианты font-*.css меняют только переменные + свой @import.
+   По умолчанию — «Poster»: Archivo сжатый 800 + Inter.
+   ═══════════════════════════════════════════════════════════════ */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+   --ed-display: "Archivo", "Arial Narrow", sans-serif;
+   --ed-display-w: 800;
+   --ed-display-s: 72%;
+   --ed-display-ls: -.005em;
+   --ed-mono: "Archivo", "Helvetica Neue", Arial, sans-serif;   /* подписи, кнопки, меню */
+   --ed-label-w: 700;
+   --ed-label-s: 90%;
+   --ed-label-ls: .04em;
+   --ed-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+   --ed-hs: 1;                                                  /* масштаб заголовков */
+}
+
+body, p, li, td, th, input, textarea, .rv-ur__text, .ct-prose { font-family: var(--ed-body); }
+
+.ct-hero h1, .rv-hero__title h1,
+.rv-h2, .ct-list__head h2, .ct-prose h2, .faq-title, .rv-faq .faq-title,
+.rv-shots .screenshots-title, .rv-author__name, .rv-pc__title, .ct-prose .ct-concl h2,
+.rv-offer__value, .rv-score__num, .ct-prose h3, .rv-bt__offer {
+   font-family: var(--ed-display) !important;
+   font-weight: var(--ed-display-w) !important;
+   font-stretch: var(--ed-display-s);
+   letter-spacing: var(--ed-display-ls);
+   line-height: var(--ed-lh, 1);
+   text-transform: uppercase;
+}
+.ct-hero h1 { font-size: calc(54px * var(--ed-hs)); }
+.rv-hero__title h1 { font-size: calc(44px * var(--ed-hs)); }
+.rv-h2, .ct-list__head h2, .faq-title, .rv-faq .faq-title, .rv-shots .screenshots-title { font-size: calc(32px * var(--ed-hs)); }
+.ct-prose h2 { font-size: calc(36px * var(--ed-hs)); }
+.rv-offer__value { font-size: calc(30px * var(--ed-hs)); }
+.rv-bt__offer { font-size: calc(22px * var(--ed-hs)); }
+.rv-bt--main .rv-bt__offer { font-size: calc(36px * var(--ed-hs)); }
+.rv-h2::after, .ct-list__head h2::after, .rv-faq .faq-title::after, .rv-shots .screenshots-title::after { content: "."; color: var(--ed-accent); }
+
+.rv-hero__coltitle, .rv-offer__label, .rv-offer__terms dt, .rv-hero__date, .ct-meta, .ct-list__head span,
+.ct-item__bonus span, .ct-item__rank, .ct-item__badge, .ct-item__rev, .rv-bl__kind, .rv-bl__go, .rv-bl-more, .rv-bt__kind, .rv-bt__go, .rv-bt-more,
+.rv-fact__lab, .rv-badge, .rv-nav__links a, .ct-toc summary, .ct-toc a::before, .ct-mini__title,
+.rv-author__kicker, .ct-concl__head span, .rv-btn, .ct-more, .rv-chips span,
+.rv-score__txt span, .rv-ur__who span, .rv-author__stats span, .breadcrumb,
+header ul li a, nav a, .footer-col h4, footer h4, .btn-play, .btn-play-lg {
+   font-family: var(--ed-mono) !important;
+   font-weight: var(--ed-label-w);
+   font-stretch: var(--ed-label-s);
+   letter-spacing: var(--ed-label-ls);
+}
+@media (max-width: 560px) { .rv-bt--main .rv-bt__offer { font-size: calc(26px * var(--ed-hs)); } }

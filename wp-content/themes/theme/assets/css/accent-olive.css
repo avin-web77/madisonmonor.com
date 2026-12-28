@@ -1,0 +1,8 @@
+/* Акцент «оливковый» для темы Editorial */
+:root {
+   --ed-accent: #5E6B24;
+   --ed-on-accent: #FFFFFF;
+   --ed-accent-text: #4F5A1E;
+   --ed-accent-tint: #E6E8D3;
+   --ed-accent-on-dark: #C2D27A;
+}

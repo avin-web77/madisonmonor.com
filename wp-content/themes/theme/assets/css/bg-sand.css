@@ -1,0 +1,12 @@
+/* Фон «Песочный» для темы Editorial */
+:root {
+   --ed-paper: #F1E9DC;
+   --ed-card: #FCF8F1;
+   --ed-inset: #E8DECD;
+   --ed-line: #DED2BE;
+   --rv-line-strong: #C6B79F;
+   --rv-soft-2: #E2D6C3;
+   --rv-star-off: #D3C6B0;
+   --rv-row-alt: #F6F0E6;
+   --rv-nav-bg: #FCF8F1F2;
+}

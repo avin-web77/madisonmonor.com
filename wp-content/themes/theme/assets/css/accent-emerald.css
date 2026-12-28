@@ -1,0 +1,8 @@
+/* Акцент «изумрудный» для темы Editorial */
+:root {
+   --ed-accent: #12945A;
+   --ed-on-accent: #FFFFFF;
+   --ed-accent-text: #0E7A4A;
+   --ed-accent-tint: #DAF0E4;
+   --ed-accent-on-dark: #6EDCA5;
+}

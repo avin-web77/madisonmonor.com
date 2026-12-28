@@ -1,0 +1,8 @@
+/* Акцент «терракотовый» для темы Editorial */
+:root {
+   --ed-accent: #B5553C;
+   --ed-on-accent: #FFFFFF;
+   --ed-accent-text: #9A452F;
+   --ed-accent-tint: #F2E0D9;
+   --ed-accent-on-dark: #E79A84;
+}

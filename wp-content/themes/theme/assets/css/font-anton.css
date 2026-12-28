@@ -1,0 +1,15 @@
+/* Шрифты «Anton + JetBrains Mono (было)» — подключать после font-poster.css */
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600;700&display=swap");
+:root {
+   --ed-display: "Anton", "Arial Narrow", sans-serif;
+   --ed-display-w: 400;
+   --ed-display-s: 100%;
+   --ed-display-ls: .01em;
+   --ed-mono: "JetBrains Mono", "Helvetica Neue", Arial, sans-serif;
+   --ed-label-w: 700;
+   --ed-label-s: 100%;
+   --ed-label-ls: .02em;
+   --ed-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+   --ed-hs: 0.85;
+   --ed-lh: 1;
+}

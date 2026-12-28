@@ -1,0 +1,8 @@
+/* Акцент «тёмно-зелёный» для темы Editorial */
+:root {
+   --ed-accent: #1F6B4A;
+   --ed-on-accent: #FFFFFF;
+   --ed-accent-text: #1B5E41;
+   --ed-accent-tint: #DCEAE2;
+   --ed-accent-on-dark: #7FD1A8;
+}

@@ -1,0 +1,12 @@
+/* Фон «Каменный» для темы Editorial */
+:root {
+   --ed-paper: #E4E2DE;
+   --ed-card: #F3F2EF;
+   --ed-inset: #DAD7D2;
+   --ed-line: #CCC8C1;
+   --rv-line-strong: #B0AAA1;
+   --rv-soft-2: #D3CFC8;
+   --rv-star-off: #C2BDB5;
+   --rv-row-alt: #ECEAE6;
+   --rv-nav-bg: #F3F2EFF2;
+}

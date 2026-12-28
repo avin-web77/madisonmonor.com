@@ -1,0 +1,146 @@
+/* ═══════════════════════════════════════════════════════════════
+   Тема «Vice — спокойная». Подключается ПОСЛЕДНЕЙ на всех страницах.
+   Палитра Vice City используется только акцентами, без неона и свечения.
+   (Неоновая версия лежит рядом: vice-neon.css — не подключена.)
+
+   Роли цветов:
+     Ocean Night  #0B0F2B — шапка, подвал, тёмные плашки, цвет заголовков
+     Sunset Pink  #FF5CA8 — кнопки действия, топ-1, активные пункты
+     Miami Peach  #FFB86B — звёзды
+     Vice Cyan    #00F0FF — плюсы и значки доверия (в тёмном оттенке для читаемости)
+     Neon Purple  #BC6CFF — метки и мелкие акценты
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+   --vc-night: #0B0F2B;
+   --vc-night-2: #151A3D;
+   --vc-pink: #FF5CA8;
+   --vc-pink-text: #D02F7C;      /* розовый для текста на белом (читаемый) */
+   --vc-pink-tint: #FFEAF3;
+   --vc-cyan-text: #0A8A99;      /* циан для текста/иконок на белом */
+   --vc-cyan-tint: #E3FBFD;
+   --vc-purple-text: #7B3FD0;
+   --vc-purple-tint: #F3EAFF;
+   --vc-peach: #FFB86B;
+   --vc-bg: #F5F4FA;
+   --vc-line: #E8E6F1;
+
+   /* переменные новых шаблонов (review.css / category.css) */
+   --rv-ink: var(--vc-night);
+   --rv-text: #3B3F5C;
+   --rv-muted: #777A96;
+   --rv-line: var(--vc-line);
+   --rv-line-strong: #CFCBE0;
+   --rv-soft: #F4F3F9;
+   --rv-soft-2: #E7E5F0;
+   --rv-card: #FFFFFF;
+   --rv-green: var(--vc-pink);
+   --rv-green-d: var(--vc-pink-text);
+   --rv-green-bg: var(--vc-pink-tint);
+   --rv-on-accent: var(--vc-night);
+   --rv-red: var(--vc-pink-text);
+   --rv-red-bg: var(--vc-pink-tint);
+   --rv-gold: var(--vc-peach);
+   --rv-dark: var(--vc-night);
+   --rv-dark-2: var(--vc-night-2);
+   --rv-star-off: #DAD8E6;
+   --rv-nav-bg: rgba(255, 255, 255, .94);
+   --rv-row-alt: #FAFAFD;
+   --rv-bar-from: var(--vc-pink);
+   --rv-pro: var(--vc-cyan-text);
+   --rv-pro-tint: var(--vc-cyan-tint);
+   --rv-pro-bg: #F4FDFE;
+   --rv-con-bg: #FFF6FA;
+   --rv-glow: rgba(255, 92, 168, .10);
+   --rv-on-dark-link: var(--vc-peach);
+}
+
+::selection { background: var(--vc-pink); color: var(--vc-night); }
+
+/* ── Основа ── */
+body { background: var(--vc-bg); color: var(--rv-text); }
+
+/* ── Шапка ── */
+header { background: var(--vc-night); border-bottom: 0; }
+header ul li a, nav a { color: #FFFFFF; }
+nav a:hover { background: rgba(255, 255, 255, .07); }
+nav a.active, nav .current-menu-item > a { color: var(--vc-pink); }
+.sub-menu { background: var(--vc-night); }
+.hamburger { background: var(--vc-pink); }
+.hamburger span { background: var(--vc-night); }
+.mob-menu__close { background: var(--vc-pink); color: var(--vc-night); }
+.mob-menu__list > li > a:hover, .mob-arrow-btn:hover, .mob-submenu-panel__list li a:hover { color: var(--vc-pink-text); }
+.mob-submenu-back { color: var(--vc-pink-text); }
+
+/* Логотип сайта: в исходнике белая надпись на квадрате цвета старой шапки.
+   Подменяем на прозрачную версию (на живом сайте лучше заменить сам файл). */
+header .logo_img { content: url(../../../../uploads/logos/site-logo.png); }
+
+/* ── Хлебные крошки ── */
+.breadcrumb a { color: var(--vc-pink-text); }
+
+/* ── Кнопки ── */
+.rv-btn--lg, .rv-btn--sm { background: var(--vc-pink); color: var(--vc-night); }
+.rv-btn--lg:hover, .rv-btn--sm:hover { background: #FF7AB9; }
+.rv-btn--ghost { border-color: var(--vc-pink); color: var(--vc-pink-text); }
+.rv-btn--ghost:hover { background: var(--vc-pink); color: var(--vc-night); }
+
+/* Значки доверия и иконки фактов */
+.rv-badge--ok { background: var(--vc-cyan-tint); color: var(--vc-cyan-text); }
+.rv-fact__ico { background: var(--vc-cyan-tint); color: var(--vc-cyan-text); }
+.rv-yes { color: var(--vc-cyan-text); }
+
+/* Оценка */
+.rv-score__num { background: var(--vc-night); color: #FFFFFF; }
+.rv-sc__bar i { background: var(--vc-pink); }
+
+/* Тёмные плашки (бонус обзора, вывод, виджет топ-3) */
+.rv-offer, .ct-concl, .ct-mini { background: var(--vc-night); }
+.rv-offer__label, .ct-concl__head span, .ct-mini__title { color: var(--vc-peach); }
+
+/* Метки */
+.rv-bonus__kind { background: var(--vc-purple-tint); color: var(--vc-purple-text); }
+.rv-chips .rv-chips__more { background: var(--vc-night); border-color: var(--vc-night); }
+.rv-author__ava--empty, .rv-byline__ava--empty, .ct-concl__ava--empty { background: var(--vc-night); color: #FFFFFF; }
+
+/* Витрина */
+.ct-item--first { border-color: var(--vc-pink); background: linear-gradient(100deg, var(--vc-pink-tint), #FFFFFF 55%); }
+.ct-item--first .ct-item__rank, .ct-item__badge { background: var(--vc-pink); color: var(--vc-night); }
+
+/* Статья */
+.ct-prose a { color: var(--vc-pink-text); }
+.ct-prose h3 { border-left-color: var(--vc-pink); }
+.ct-toc a.is-active { background: var(--vc-pink-tint); color: var(--vc-pink-text); border-left-color: var(--vc-pink); }
+
+/* FAQ */
+.rv-faq .faq-item.open, .faq-item.open { border-color: var(--vc-pink); }
+.faq-arrow { color: var(--vc-pink-text); }
+
+/* ── Подвал ── */
+footer { background: var(--vc-night); }
+.footer-col a:hover { color: var(--vc-pink); }
+.cookie-bar { background: var(--vc-night); }
+.cookie-bar a { color: var(--vc-pink); }
+.scroll-top { background-color: var(--vc-pink); border-color: var(--vc-pink); }
+
+/* ═════ Старые блоки (страницы, ещё не переведённые на новые шаблоны) ═════ */
+.breadcrumb a, .hero-card a, .section-card a, .green-list a, .toc-body a { color: var(--vc-pink-text); }
+.hero-card ol li::before, .num-badge, .check-icon { border-color: var(--vc-pink); color: var(--vc-pink-text); }
+.green-list li::before { background: var(--vc-pink); }
+.btn-play, .btn-play-lg,
+.casino-card .btn-play,
+.casino-table .play-cell .btn-play, .casino-table .casino-col--play .btn-play {
+   background: var(--vc-pink);
+   color: var(--vc-night);
+}
+.btn-play:hover, .btn-play-lg:hover,
+.casino-card .btn-play:hover,
+.casino-table .play-cell .btn-play:hover, .casino-table .casino-col--play .btn-play:hover {
+   background: #FF7AB9;
+   color: var(--vc-night);
+}
+.btn-play-lg .play-icon { border-color: transparent transparent transparent var(--vc-night); }
+.casino-card .top-badge { color: var(--vc-pink-text); border-color: var(--vc-pink); }
+.sticky-play-bar { background: var(--vc-pink); }
+.sticky-play-bar a { color: var(--vc-night); }
+.pluses__title { color: var(--vc-cyan-text) !important; }
+.minuses__title { color: var(--vc-pink-text) !important; }
