@@ -23,8 +23,8 @@ SCRIPT = ('<script>' + MARK + '(function(){var h=document.querySelector("header"
 
 
 BRAND = "Kaszinóoldal"
-LOGO_DARK = "wp-content/uploads/logos/kaszinooldal-logo-dark.png"    # белый текст — для тёмной шапки/подвала
-LOGO_LIGHT = "wp-content/uploads/logos/kaszinooldal-logo-light.png"  # тёмный текст — для белого мобильного меню
+LOGO_DARK = "wp-content/uploads/logos/site-logo.png"    # белый текст — для тёмной шапки/подвала
+LOGO_LIGHT = "wp-content/uploads/logos/site-logo.png"  # тёмный текст — для белого мобильного меню
 
 
 def brand(t, up):
@@ -33,7 +33,7 @@ def brand(t, up):
     found = list(img.finditer(t))
     for i, m in reversed(list(enumerate(found))):
         src = LOGO_DARK if i == 0 else LOGO_LIGHT
-        new = f'<img src="{up}{src}" alt="{BRAND}" class="logo_img" width="1024" height="208">'
+        new = f'<img src="{up}{src}" alt="{BRAND}" class="logo_img" width="201" height="201">'
         t = t[:m.start()] + new + t[m.end():]
     # иконки вкладки
     t = re.sub(r'<link rel="icon" href="[^"]*" sizes="32x32" />', f'<link rel="icon" href="{up}wp-content/uploads/logos/favicon-32.png" sizes="32x32" />', t)
@@ -41,7 +41,7 @@ def brand(t, up):
     t = re.sub(r'<link rel="apple-touch-icon" href="[^"]*" />', f'<link rel="apple-touch-icon" href="{up}wp-content/uploads/logos/favicon-180.png" />', t)
     # подвал: логотип + копирайт
     t = re.sub(r'<p class="footer-copy">.*?</p>|<div class="footer-bottom">.*?</div><!--/fb-->',
-               f'<div class="footer-bottom"><a href="{up}index.html" class="footer-logo"><img src="{up}{LOGO_DARK}" alt="{BRAND}" width="1024" height="208" loading="lazy"></a>'
+               f'<div class="footer-bottom"><a href="{up}index.html" class="footer-logo"><img src="{up}{LOGO_DARK}" alt="{BRAND}" width="201" height="201" loading="lazy"></a>'
                f'<p class="footer-copy">Copyright © 2026 {BRAND} Magyarország. Minden jog fenntartva.<br>18+ | Játsszon felelősségteljesen.</p></div><!--/fb-->',
                t, count=1, flags=re.S)
     # кнопка «Top kaszinók» ведёт на каталог всех казино
